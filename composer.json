@@ -1,0 +1,31 @@
+{
+    "name": "jc-it/wowza-api-php",
+    "description": "Wowza API client for PHP",
+    "type": "library",
+    "require": {
+        "php": ">=7.1.0",
+
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-openssl": "*",
+        "guzzlehttp/guzzle": "^6.3",
+    },
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Joey Claessen",
+            "email": "joey_claessen@hotmail.com"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://asset-packagist.org"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "JCIT\\wowza\\": ["src/"]
+        }
+    }
+}
