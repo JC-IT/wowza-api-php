@@ -5,9 +5,14 @@ namespace JCIT\wowza;
 use Composer\CaBundle\CaBundle;
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
+use GuzzleHttp\Exception\GuzzleException;
+use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\RequestOptions;
+use JCIT\wowza\endpoints\LiveStreamEndpoint;
 use JCIT\wowza\exceptions\ApiException;
+use Psr\Http\Message\ResponseInterface;
 
 /**
  * Class WowzaApiClient
@@ -18,17 +23,23 @@ class WowzaApiClient
     /**
      * Endpoint of the remote API.
      */
-    const API_ENDPOINT = '';
+    const API_ENDPOINT = 'https://api.cloud.wowza.com/api';
+
+    /**
+     * Endpoint of the remote sandbox API.
+     */
+    const API_SANDBOX_ENDPOINT = 'https://sandbox.cloud.wowza.com/api';
 
     /**
      * Version of the remote API.
      */
-    const API_VERION = 'v1.4';
+    const API_VERSION = 'v1.4';
 
     const HTTP_GET = 'GET';
     const HTTP_POST = 'POST';
     const HTTP_DELETE = 'DELETE';
     const HTTP_PATCH = 'PATCH';
+    const HTTP_PUT = 'PUT';
 
     /**
      * Default response timeout (in seconds).
@@ -61,9 +72,16 @@ class WowzaApiClient
     protected $lastResponse;
 
     /**
-     * @var array
+     * @var bool
      */
-    protected $versionStrings = [];
+    public $sandbox = false;
+
+    /** Endpoints */
+
+    /**
+     * @var LiveStreamEndpoint
+     */
+    public $liveStreams;
 
     /**
      * WowzaApiClient constructor.
@@ -78,19 +96,96 @@ class WowzaApiClient
                 RequestOptions::TIMEOUT => self::TIMEOUT,
             ]);
 
-//        $this->addVersionString("Mollie/" . self::CLIENT_VERSION);
-        $this->addVersionString("PHP/" . phpversion());
-        $this->addVersionString("Guzzle/" . ClientInterface::VERSION);
+        $this->initializeEndpoints();
+    }
+
+    protected function initializeEndpoints(): void
+    {
+        $this->liveStreams = new LiveStreamEndpoint($this);
     }
 
     /**
-     * @param string $versionString
+     * Parse the PSR-7 Response body
      *
-     * @return WowzaApiClient
+     * @param ResponseInterface $response
+     * @return \stdClass|null
+     * @throws ApiException
      */
-    public function addVersionString($versionString): WowzaApiClient
+    private function parseResponseBody(ResponseInterface $response)
     {
-        $this->versionStrings[] = str_replace([" ", "\t", "\n", "\r"], '-', $versionString);
+        $body = (string) $response->getBody();
+        if (empty($body)) {
+            throw new ApiException("No response body found.");
+        }
+
+        $object = @json_decode($body);
+
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            throw new ApiException("Unable to decode Wowza response: '{$body}'.");
+        }
+
+        if ($response->getStatusCode() >= 400) {
+            throw ApiException::createFromResponse($response);
+        }
+
+        return $object;
+    }
+
+    /**
+     * @param $httpMethod
+     * @param $apiMethod
+     * @param null $httpBody
+     * @return mixed
+     * @throws ApiException
+     */
+    public function performHttpCall($httpMethod, $apiMethod, $httpBody = null)
+    {
+        $url = $this->apiEndpoint . "/" . self::API_VERSION . "/" . $apiMethod;
+
+        return $this->performHttpCallToFullUrl($httpMethod, $url, $httpBody);
+    }
+
+    public function performHttpCallToFullUrl($httpMethod, $url, $httpBody = null)
+    {
+        if (empty($this->apiKey) || empty($this->accessKey)) {
+            throw new ApiException("You must have set an API key and an access key.");
+        }
+
+        $path = rtrim(parse_url($url)['path'], '/');
+        $timestamp = (new \DateTime())->getTimestamp();
+        $signature = hash_hmac('sha256', implode(':', [$timestamp, $path, $this->apiKey]), $this->apiKey);
+
+        $headers = [
+            'Accept' => "application/json",
+            'Content-Type' => "application/json",
+            'wsc-access-key' => $this->accessKey,
+            'wsc-timestamp' => $timestamp,
+            'wsc-signature' => $signature,
+        ];
+
+        $request = new Request($httpMethod, $url, $headers, $httpBody);
+
+        try {
+            $response = $this->httpClient->send($request, ['http_errors' => false]);
+            $this->lastResponse = $response;
+        } catch (RequestException $e) {
+            throw ApiException::createFromGuzzleException($e);
+        }
+
+        if (!$response) {
+            throw new ApiException("Did not receive API response.");
+        }
+
+        return $this->parseResponseBody($response);
+    }
+
+    /**
+     * @param string $apiEndpoint
+     * @return $this
+     */
+    public function setApiEndpoint(string $apiEndpoint): WowzaApiClient
+    {
+        $this->apiEndpoint = rtrim(trim($apiEndpoint), '/');
         return $this;
     }
 

@@ -2,7 +2,9 @@
 
 namespace JCIT\wowza\exceptions;
 
+use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Psr7\Response;
+use Psr\Http\Message\ResponseInterface;
 use Throwable;
 
 /**
@@ -25,9 +27,9 @@ class ApiException extends \Exception
      * @param string $message
      * @param int $code
      * @param string|null $field
-     * @param \GuzzleHttp\Psr7\Response|null $response
-     * @param \Throwable|null $previous
-     * @throws \JCIT\wowza\exceptions\ApiException
+     * @param Response|null $response
+     * @param Throwable|null $previous
+     * @throws ApiException
      */
     public function __construct(
         $message = "",
@@ -58,10 +60,10 @@ class ApiException extends \Exception
     }
 
     /**
-     * @param \GuzzleHttp\Exception\RequestException $guzzleException
-     * @param \Throwable $previous
-     * @return \JCIT\wowza\exceptions\ApiException
-     * @throws \JCIT\wowza\exceptions\ApiException
+     * @param RequestException $guzzleException
+     * @param Throwable $previous
+     * @return ApiException
+     * @throws ApiException
      */
     public static function createFromGuzzleException($guzzleException, Throwable $previous = null)
     {
@@ -76,10 +78,10 @@ class ApiException extends \Exception
     }
 
     /**
-     * @param \Psr\Http\Message\ResponseInterface $response
-     * @param \Throwable|null $previous
-     * @return \JCIT\wowza\exceptions\ApiException
-     * @throws \JCIT\wowza\exceptions\ApiException
+     * @param ResponseInterface $response
+     * @param Throwable|null $previous
+     * @return ApiException
+     * @throws ApiException
      */
     public static function createFromResponse($response, Throwable $previous = null)
     {
@@ -91,7 +93,7 @@ class ApiException extends \Exception
         }
 
         return new static(
-            "Error executing API call ({$object->status}: {$object->title}): {$object->detail}",
+            "Error executing API call ({$object->status}: {$object->title}): {$object->message}",
             $response->getStatusCode(),
             $field,
             $response,
@@ -126,7 +128,7 @@ class ApiException extends \Exception
     /**
      * @param $response
      * @return mixed
-     * @throws \JCIT\wowza\exceptions\ApiException
+     * @throws ApiException
      */
     protected static function parseResponseBody($response)
     {
@@ -138,6 +140,6 @@ class ApiException extends \Exception
             throw new static("Unable to decode Wowza response: '{$body}'.");
         }
 
-        return $object;
+        return $object->meta;
     }
 }
