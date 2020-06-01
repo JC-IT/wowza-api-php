@@ -87,7 +87,7 @@ class LiveStreamEndpoint extends CollectionEndpointAbstract
      */
     public function patch(string $id, array $data = [], array $filters = []): LiveStream
     {
-        return $this->rest_patch($id, $data, $filters);
+        return $this->rest_patch($id, ['live_stream' => $data], $filters);
     }
 
     /**
@@ -128,6 +128,20 @@ class LiveStreamEndpoint extends CollectionEndpointAbstract
         $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/start";
 
         $result = $this->client->performHttpCall(self::REST_PUT, $resource);
+
+        return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
+    }
+
+    /**
+     * @param string $id
+     * @return LiveStream
+     * @throws ApiException
+     */
+    public function state(string $id): LiveStream
+    {
+        $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/state";
+
+        $result = $this->client->performHttpCall(self::REST_GET, $resource);
 
         return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
     }

@@ -16,6 +16,7 @@ abstract class EndpointAbstract
 {
     const REST_CREATE = WowzaApiClient::HTTP_POST;
     const REST_READ = WowzaApiClient::HTTP_GET;
+    const REST_GET = WowzaApiClient::HTTP_GET;
     const REST_LIST = WowzaApiClient::HTTP_GET;
     const REST_PATCH = WowzaApiClient::HTTP_PATCH;
     const REST_PUT = WowzaApiClient::HTTP_PUT;
