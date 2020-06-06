@@ -100,6 +100,7 @@ class LiveStreamEndpoint extends CollectionEndpointAbstract
         $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/regenerate_connection_code";
 
         $result = $this->client->performHttpCall(self::REST_PUT, $resource);
+        $result = $result->{$this->getResultResourcePath(false)};
 
         return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
     }
@@ -114,6 +115,7 @@ class LiveStreamEndpoint extends CollectionEndpointAbstract
         $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/reset";
 
         $result = $this->client->performHttpCall(self::REST_PUT, $resource);
+        $result = $result->{$this->getResultResourcePath(false)};
 
         return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
     }
@@ -128,6 +130,7 @@ class LiveStreamEndpoint extends CollectionEndpointAbstract
         $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/start";
 
         $result = $this->client->performHttpCall(self::REST_PUT, $resource);
+        $result = $result->{$this->getResultResourcePath(false)};
 
         return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
     }
@@ -142,6 +145,7 @@ class LiveStreamEndpoint extends CollectionEndpointAbstract
         $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/state";
 
         $result = $this->client->performHttpCall(self::REST_GET, $resource);
+        $result = $result->{$this->getResultResourcePath(false)};
 
         return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
     }
@@ -156,6 +160,7 @@ class LiveStreamEndpoint extends CollectionEndpointAbstract
         $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/stop";
 
         $result = $this->client->performHttpCall(self::REST_PUT, $resource);
+        $result = $result->{$this->getResultResourcePath(false)};
 
         return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
     }

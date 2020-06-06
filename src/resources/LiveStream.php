@@ -189,7 +189,7 @@ class LiveStream extends BaseResource
     public $stream_source_id;
 
     /**
-     * @var string[][]
+     * @var string[]
      */
     public $stream_targets = [];
 

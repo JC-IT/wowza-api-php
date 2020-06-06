@@ -33,6 +33,11 @@ abstract class EndpointAbstract
     protected $resourcePath;
 
     /**
+     * @var bool
+     */
+    protected $resourcePathPluralize = true;
+
+    /**
      * @var string|null
      */
     protected $parentId;
@@ -82,7 +87,7 @@ abstract class EndpointAbstract
             $this->parseRequestBody($body)
         );
 
-        $result = $result->{$this->getResourcePath(false)};
+        $result = $result->{$this->getResultResourcePath(false)};
 
         return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
     }
@@ -101,7 +106,7 @@ abstract class EndpointAbstract
             $this->parseRequestBody($body)
         );
 
-        $result = $result->{$this->getResourcePath(false)};
+        $result = $result->{$this->getResultResourcePath(false)};
 
         return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
     }
@@ -120,7 +125,7 @@ abstract class EndpointAbstract
             $this->parseRequestBody($body)
         );
 
-        $result = $result->{$this->getResourcePath(false)};
+        $result = $result->{$this->getResultResourcePath(false)};
 
         return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
     }
@@ -145,7 +150,7 @@ abstract class EndpointAbstract
             "{$this->getResourcePath()}/{$id}" . $this->buildQueryString($filters)
         );
 
-        $result = $result->{$this->getResourcePath(false)};
+        $result = $result->{$this->getResultResourcePath(false)};
 
         return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
     }
@@ -176,7 +181,7 @@ abstract class EndpointAbstract
             return null;
         }
 
-        $result = $result->{$this->getResourcePath(false)};
+        $result = $result->{$this->getResultResourcePath(false)};
 
         return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
     }
@@ -202,7 +207,7 @@ abstract class EndpointAbstract
         /** @var BaseCollection $collection */
         $collection = $this->getResourceCollectionObject($result->pagination ?? null);
 
-        foreach ($result->{$this->getResourcePath()} as $dataResult) {
+        foreach ($result->{$this->getResultResourcePath()} as $dataResult) {
             $collection[] = ResourceFactory::createFromApiResult($dataResult, $this->getResourceObject());
         }
 
@@ -225,10 +230,10 @@ abstract class EndpointAbstract
     }
 
     /**
-     * @param bool $pluralize
+     * @param null $pluralize
      * @return string
      */
-    public function getResourcePath($pluralize = true)
+    public function getResourcePath($pluralize = null)
     {
 //        if (strpos($this->resourcePath, "_") !== false) {
 //            list($parentResource, $childResource) = explode("_", $this->resourcePath, 2);
@@ -240,7 +245,16 @@ abstract class EndpointAbstract
 //            return "$parentResource/{$this->parentId}/$childResource";
 //        }
 
-        return $this->resourcePath . ($pluralize ? 's' : '');
+        return $this->resourcePath . (($pluralize ?? $this->resourcePathPluralize) ? 's' : '');
+    }
+
+    /**
+     * @param null $pluralize
+     * @return string
+     */
+    public function getResultResourcePath($pluralize = null)
+    {
+        return $this->getResourcePath($pluralize);
     }
 
     /**

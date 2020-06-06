@@ -1,10 +1,10 @@
 <?php
 
-namespace JCIT\wowza\types;
+namespace JCIT\wowza\types\liveStream;
 
 /**
  * Class TranscoderType
- * @package JCIT\wowza\types
+ * @package JCIT\wowza\types\liveStream
  */
 class TranscoderType
 {

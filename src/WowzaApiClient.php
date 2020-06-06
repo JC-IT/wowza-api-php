@@ -10,6 +10,7 @@ use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\RequestOptions;
+use JCIT\wowza\endpoints\FastlyStreamTargetsEndpoint;
 use JCIT\wowza\endpoints\LiveStreamEndpoint;
 use JCIT\wowza\exceptions\ApiException;
 use Psr\Http\Message\ResponseInterface;
@@ -79,6 +80,11 @@ class WowzaApiClient
     /** Endpoints */
 
     /**
+     * @var FastlyStreamTargetsEndpoint
+     */
+    public $fastlyStreamTargets;
+
+    /**
      * @var LiveStreamEndpoint
      */
     public $liveStreams;
@@ -99,8 +105,17 @@ class WowzaApiClient
         $this->initializeEndpoints();
     }
 
+    /**
+     * @return Response|null
+     */
+    public function getLastResponse(): ?Response
+    {
+        return $this->lastResponse;
+    }
+
     protected function initializeEndpoints(): void
     {
+        $this->fastlyStreamTargets = new FastlyStreamTargetsEndpoint($this);
         $this->liveStreams = new LiveStreamEndpoint($this);
     }
 
