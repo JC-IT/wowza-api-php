@@ -31,11 +31,6 @@ class WowzaApiClient
      */
     const API_SANDBOX_ENDPOINT = 'https://sandbox.cloud.wowza.com/api';
 
-    /**
-     * Version of the remote API.
-     */
-    const API_VERSION = 'v1.4';
-
     const HTTP_GET = 'GET';
     const HTTP_POST = 'POST';
     const HTTP_DELETE = 'DELETE';
@@ -61,6 +56,11 @@ class WowzaApiClient
      * @var string
      */
     protected $apiKey;
+
+    /**
+     * @var string
+     */
+    public $apiVersion = 'v1.5';
 
     /**
      * @var ClientInterface
@@ -155,7 +155,7 @@ class WowzaApiClient
      */
     public function performHttpCall($httpMethod, $apiMethod, $httpBody = null)
     {
-        $url = $this->apiEndpoint . "/" . self::API_VERSION . "/" . $apiMethod;
+        $url = $this->apiEndpoint . "/" . $this->apiVersion . "/" . $apiMethod;
 
         return $this->performHttpCallToFullUrl($httpMethod, $url, $httpBody);
     }
