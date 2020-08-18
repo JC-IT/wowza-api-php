@@ -40,7 +40,7 @@ class WowzaApiClient
     /**
      * Default response timeout (in seconds).
      */
-    const TIMEOUT = 10;
+    const TIMEOUT = 30;
 
     /**
      * @var string
