@@ -5,6 +5,7 @@ namespace JCIT\wowza\endpoints;
 use JCIT\wowza\exceptions\ApiException;
 use JCIT\wowza\resources\LiveStream;
 use JCIT\wowza\resources\LiveStreamCollection;
+use JCIT\wowza\resources\LiveStreamStats;
 use JCIT\wowza\resources\ResourceFactory;
 
 /**
@@ -148,6 +149,21 @@ class LiveStreamEndpoint extends CollectionEndpointAbstract
         $result = $result->{$this->getResultResourcePath(false)};
 
         return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
+    }
+
+    /**
+     * @param string $id
+     * @return LiveStream
+     * @throws ApiException
+     */
+    public function stats(string $id): LiveStreamStats
+    {
+        $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/stats";
+
+        $result = $this->client->performHttpCall(self::REST_GET, $resource);
+        $result = $result->{$this->getResultResourcePath(false)};
+
+        return ResourceFactory::createFromApiResult($result, new LiveStreamStats($this->client));
     }
 
     /**
