@@ -1,25 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\resources;
 
 use JCIT\wowza\WowzaApiClient;
 
-/**
- * Class BaseResource
- * @package JCIT\wowza\resources
- */
 abstract class BaseResource
 {
-    /**
-     * @var WowzaApiClient
-     */
-    protected $client;
+    public function __construct(
+        protected WowzaApiClient $client
+    ) {
+    }
 
-    /**
-     * @param $client
-     */
-    public function __construct(WowzaApiClient $client)
+    public function getClient(): WowzaApiClient
     {
-        $this->client = $client;
+        return $this->client;
     }
 }

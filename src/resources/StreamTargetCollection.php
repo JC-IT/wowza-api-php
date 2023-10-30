@@ -1,25 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\resources;
 
-/**
- * Class StreamTargetCollection
- * @package JCIT\wowza\resources
- */
 class StreamTargetCollection extends CursorCollection
 {
-    /**
-     * @return string
-     */
-    public function getCollectionResourceName()
+    public function getCollectionResourceName(): string
     {
         return 'streamTargets';
     }
 
-    /**
-     * @return StreamTarget
-     */
-    protected function createResourceObject()
+    protected function createResourceObject(): StreamTarget
     {
         return new StreamTarget($this->client);
     }

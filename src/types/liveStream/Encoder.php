@@ -1,11 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\types\liveStream;
 
-/**
- * Class Encoder
- * @package JCIT\wowza\types\liveStream
- */
 class Encoder
 {
     const WOWZA_CLEARCASTER = 'wowza_clearcaster';

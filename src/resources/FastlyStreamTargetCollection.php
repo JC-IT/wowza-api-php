@@ -1,25 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\resources;
 
-/**
- * Class FastlyStreamTargetCollection
- * @package JCIT\wowza\resources
- */
 class FastlyStreamTargetCollection extends StreamTargetCollection
 {
-    /**
-     * @return string
-     */
-    public function getCollectionResourceName()
+    public function getCollectionResourceName(): string
     {
         return 'fastlyStreamTargets';
     }
 
-    /**
-     * @return FastlyStreamTarget
-     */
-    protected function createResourceObject()
+    protected function createResourceObject(): FastlyStreamTarget
     {
         return new FastlyStreamTarget($this->client);
     }

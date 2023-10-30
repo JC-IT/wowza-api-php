@@ -1,17 +1,16 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\endpoints;
 
+use GuzzleHttp\Utils;
 use JCIT\wowza\exceptions\ApiException;
 use JCIT\wowza\WowzaApiClient;
 use JCIT\wowza\resources\BaseCollection;
 use JCIT\wowza\resources\BaseResource;
 use JCIT\wowza\resources\ResourceFactory;
 
-/**
- * Class EndpointAbstract
- * @package JCIT\wowza\endpoints
- */
 abstract class EndpointAbstract
 {
     const REST_CREATE = WowzaApiClient::HTTP_POST;
@@ -22,39 +21,16 @@ abstract class EndpointAbstract
     const REST_PUT = WowzaApiClient::HTTP_PUT;
     const REST_DELETE = WowzaApiClient::HTTP_DELETE;
 
-    /**
-     * @var WowzaApiClient
-     */
-    protected $client;
+    protected string $resourcePath;
+    protected bool $resourcePathPluralize = true;
+    protected string|null $parentId;
 
-    /**
-     * @var string
-     */
-    protected $resourcePath;
-
-    /**
-     * @var bool
-     */
-    protected $resourcePathPluralize = true;
-
-    /**
-     * @var string|null
-     */
-    protected $parentId;
-
-    /**
-     * @param WowzaApiClient $api
-     */
-    public function __construct(WowzaApiClient $api)
-    {
-        $this->client = $api;
+    public function __construct(
+        protected WowzaApiClient $client
+    ) {
     }
 
-    /**
-     * @param array $filters
-     * @return string
-     */
-    protected function buildQueryString(array $filters)
+    protected function buildQueryString(array $filters): string
     {
         if (empty($filters)) {
             return "";
@@ -73,13 +49,7 @@ abstract class EndpointAbstract
         return "?" . http_build_query($filters, "", "&");
     }
 
-    /**
-     * @param array $body
-     * @param array $filters
-     * @return BaseResource
-     * @throws ApiException
-     */
-    protected function rest_create(array $body, array $filters)
+    protected function rest_create(array $body, array $filters): BaseResource
     {
         $result = $this->client->performHttpCall(
             self::REST_CREATE,
@@ -92,13 +62,7 @@ abstract class EndpointAbstract
         return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
     }
 
-    /**
-     * @param array $body
-     * @param array $filters
-     * @return BaseResource
-     * @throws ApiException
-     */
-    protected function rest_patch($id, array $body, array $filters)
+    protected function rest_patch($id, array $body, array $filters): BaseResource
     {
         $result = $this->client->performHttpCall(
             self::REST_PATCH,
@@ -111,13 +75,7 @@ abstract class EndpointAbstract
         return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
     }
 
-    /**
-     * @param array $body
-     * @param array $filters
-     * @return BaseResource
-     * @throws ApiException
-     */
-    protected function rest_put($id, array $body, array $filters)
+    protected function rest_put($id, array $body, array $filters): BaseResource
     {
         $result = $this->client->performHttpCall(
             self::REST_PUT,
@@ -130,15 +88,7 @@ abstract class EndpointAbstract
         return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
     }
 
-    /**
-     * Retrieves a single object from the REST API.
-     *
-     * @param string $id Id of the object to retrieve.
-     * @param array $filters
-     * @return BaseResource
-     * @throws ApiException
-     */
-    protected function rest_read($id, array $filters)
+    protected function rest_read($id, array $filters): BaseResource
     {
         if (empty($id)) {
             throw new ApiException("Invalid resource id.");
@@ -155,16 +105,7 @@ abstract class EndpointAbstract
         return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
     }
 
-    /**
-     * Sends a DELETE request to a single Molle API object.
-     *
-     * @param string $id
-     * @param array $body
-     *
-     * @return BaseResource
-     * @throws ApiException
-     */
-    protected function rest_delete($id, array $body = [])
+    protected function rest_delete($id, array $body = []): ?BaseResource
     {
         if (empty($id)) {
             throw new ApiException("Invalid resource id.");
@@ -186,17 +127,7 @@ abstract class EndpointAbstract
         return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
     }
 
-    /**
-     * Get a collection of objects from the REST API.
-     *
-     * @param int $page
-     * @param int $perPage
-     * @param array $filters
-     *
-     * @return BaseCollection
-     * @throws ApiException
-     */
-    protected function rest_list($page = 1, $perPage = null, array $filters = [])
+    protected function rest_list($page = 1, $perPage = null, array $filters = []): BaseCollection
     {
         $filters = array_merge(["page" => $page, "per_page" => $perPage], $filters);
 
@@ -214,26 +145,15 @@ abstract class EndpointAbstract
         return $collection;
     }
 
-    /**
-     * Get the object that is used by this API endpoint. Every API endpoint uses one type of object.
-     *
-     * @return BaseResource
-     */
-    abstract protected function getResourceObject();
+    abstract protected function getResourceObject(): BaseResource;
 
-    /**
-     * @param string $resourcePath
-     */
-    public function setResourcePath($resourcePath)
+    public function setResourcePath(string $resourcePath): self
     {
         $this->resourcePath = strtolower($resourcePath);
+        return $this;
     }
 
-    /**
-     * @param null $pluralize
-     * @return string
-     */
-    public function getResourcePath($pluralize = null)
+    public function getResourcePath($pluralize = null): string
     {
 //        if (strpos($this->resourcePath, "_") !== false) {
 //            list($parentResource, $childResource) = explode("_", $this->resourcePath, 2);
@@ -248,28 +168,19 @@ abstract class EndpointAbstract
         return $this->resourcePath . (($pluralize ?? $this->resourcePathPluralize) ? 's' : '');
     }
 
-    /**
-     * @param null $pluralize
-     * @return string
-     */
-    public function getResultResourcePath($pluralize = null)
+    public function getResultResourcePath($pluralize = null): string
     {
         return $this->getResourcePath($pluralize);
     }
 
-    /**
-     * @param array $body
-     * @return null|string
-     * @throws ApiException
-     */
-    protected function parseRequestBody(array $body)
+    protected function parseRequestBody(array $body): string|null
     {
         if (empty($body)) {
             return null;
         }
 
         try {
-            $encoded = \GuzzleHttp\json_encode($body);
+            $encoded = Utils::jsonEncode($body);
         } catch (\InvalidArgumentException $e) {
             throw new ApiException("Error encoding parameters into JSON: '".$e->getMessage()."'.");
         }

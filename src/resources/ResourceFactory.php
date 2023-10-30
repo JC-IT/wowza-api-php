@@ -1,24 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\resources;
 
 use JCIT\wowza\WowzaApiClient;
 
-/**
- * Class ResourceFactory
- * @package JCIT\wowza\resources
- */
 class ResourceFactory
 {
-    /**
-     * Create resource object from Api result
-     *
-     * @param object $apiResult
-     * @param BaseResource $resource
-     *
-     * @return BaseResource
-     */
-    public static function createFromApiResult($apiResult, BaseResource $resource)
+    public static function createFromApiResult($apiResult, BaseResource $resource): BaseResource
     {
         foreach ($apiResult as $property => $value) {
             $resource->{$property} = $value;
@@ -27,21 +17,13 @@ class ResourceFactory
         return $resource;
     }
 
-    /**
-     * @param WowzaApiClient $client
-     * @param string $resourceClass
-     * @param array $data
-     * @param null $_links
-     * @param null $resourceCollectionClass
-     * @return mixed
-     */
     public static function createBaseResourceCollection(
         WowzaApiClient $client,
-        $resourceClass,
-        $data,
-        $_links = null,
-        $resourceCollectionClass = null
-    ) {
+        string $resourceClass,
+        array $data,
+        array $_links = null,
+        string $resourceCollectionClass = null
+    ): BaseCollection {
         $resourceCollectionClass = $resourceCollectionClass ?: $resourceClass . 'Collection';
         $data = $data ?: [];
 
@@ -53,21 +35,13 @@ class ResourceFactory
         return $result;
     }
 
-    /**
-     * @param WowzaApiClient $client
-     * @param array $input
-     * @param string $resourceClass
-     * @param null $_links
-     * @param null $resourceCollectionClass
-     * @return mixed
-     */
     public static function createCursorResourceCollection(
-        $client,
+        WowzaApiClient $client,
         array $input,
-        $resourceClass,
-        $_links = null,
-        $resourceCollectionClass = null
-    ) {
+        string $resourceClass,
+        array $_links = null,
+        string $resourceCollectionClass = null
+    ): CursorCollection {
         if (null === $resourceCollectionClass) {
             $resourceCollectionClass = $resourceClass.'Collection';
         }

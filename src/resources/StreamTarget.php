@@ -1,35 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\resources;
 
-/**
- * Class StreamTarget
- * @package JCIT\wowza\resources
- */
 class StreamTarget extends BaseResource
 {
-    /**
-     * @var string
-     */
-    public $created_at;
-
-    /**
-     * @var string
-     */
-    public $id;
-
-    /**
-     * @var string
-     */
-    public $name;
-
-    /**
-     * @var string
-     */
-    public $stream_name;
-
-    /**
-     * @var string
-     */
-    public $updated_at;
+    public string $created_at;
+    public string $id;
+    public string $name;
+    public string $stream_name;
+    public string $updated_at;
 }

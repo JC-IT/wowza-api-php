@@ -1,29 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\resources;
 
-/**
- * Class BaseCollection
- * @package JCIT\wowza\resources
- */
+use stdClass;
+
 abstract class BaseCollection extends \ArrayObject
 {
-    /**
-     * @var \stdClass
-     */
-    public $_pagination;
+    public stdClass $_pagination;
 
-    /**
-     * @param \stdClass $_pagination
-     */
-    public function __construct($_pagination)
+    public function __construct(stdClass $_pagination)
     {
         $this->_pagination = $_pagination;
         parent::__construct();
     }
 
-    /**
-     * @return string|null
-     */
-    abstract public function getCollectionResourceName();
+    abstract public function getCollectionResourceName(): ?string;
 }

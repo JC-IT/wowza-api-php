@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\exceptions;
 
 use GuzzleHttp\Exception\RequestException;
@@ -7,35 +9,13 @@ use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;
 use Throwable;
 
-/**
- * Class ApiException
- * @package JCIT\wowza\exceptions
- */
 class ApiException extends \Exception
 {
-    /**
-     * @var string
-     */
-    protected $field;
-
-    /**
-     * @var Response
-     */
-    protected $response;
-
-    /**
-     * @param string $message
-     * @param int $code
-     * @param string|null $field
-     * @param Response|null $response
-     * @param Throwable|null $previous
-     * @throws ApiException
-     */
     public function __construct(
         $message = "",
         $code = 0,
-        $field = null,
-        Response $response = null,
+        protected $field = null,
+        protected ResponseInterface|null $response = null,
         Throwable $previous = null
     )
     {
@@ -44,9 +24,7 @@ class ApiException extends \Exception
             $message .= ". Field: {$this->field}";
         }
 
-        if (!empty($response)) {
-            $this->response = $response;
-
+        if (!empty($this->response)) {
             $object = static::parseResponseBody($this->response);
 
             if(isset($object->_links)) {
@@ -59,13 +37,7 @@ class ApiException extends \Exception
         parent::__construct($message, $code, $previous);
     }
 
-    /**
-     * @param RequestException $guzzleException
-     * @param Throwable $previous
-     * @return ApiException
-     * @throws ApiException
-     */
-    public static function createFromGuzzleException($guzzleException, Throwable $previous = null)
+    public static function createFromGuzzleException(RequestException $guzzleException, Throwable $previous = null): ApiException
     {
         // Not all Guzzle Exceptions implement hasResponse() / getResponse()
         if(method_exists($guzzleException, 'hasResponse') && method_exists($guzzleException, 'getResponse')) {
@@ -77,13 +49,7 @@ class ApiException extends \Exception
         return new static($guzzleException->getMessage(), $guzzleException->getCode(), null, $previous);
     }
 
-    /**
-     * @param ResponseInterface $response
-     * @param Throwable|null $previous
-     * @return ApiException
-     * @throws ApiException
-     */
-    public static function createFromResponse($response, Throwable $previous = null)
+    public static function createFromResponse(ResponseInterface $response, Throwable $previous = null): ApiException
     {
         $object = static::parseResponseBody($response);
 
@@ -101,36 +67,22 @@ class ApiException extends \Exception
         );
     }
 
-    /**
-     * @return string|null
-     */
-    public function getField()
+    public function getField(): string|null
     {
         return $this->field;
     }
 
-    /**
-     * @return Response|null
-     */
-    public function getResponse()
+    public function getResponse(): ?ResponseInterface
     {
         return $this->response;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasResponse()
+    public function hasResponse(): bool
     {
         return $this->response !== null;
     }
 
-    /**
-     * @param $response
-     * @return mixed
-     * @throws ApiException
-     */
-    protected static function parseResponseBody($response)
+    protected static function parseResponseBody(ResponseInterface $response): mixed
     {
         $body = (string) $response->getBody();
 
@@ -138,6 +90,10 @@ class ApiException extends \Exception
 
         if (json_last_error() !== JSON_ERROR_NONE) {
             throw new static("Unable to decode Wowza response: '{$body}'.");
+        }
+
+        if (!property_exists($object, 'meta')) {
+            throw new static($object->message);
         }
 
         return $object->meta;

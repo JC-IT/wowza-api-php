@@ -3,13 +3,13 @@
     "description": "Wowza API client for PHP",
     "type": "library",
     "require": {
-        "php": ">=7.1.0",
+        "php": ">=8.2",
 
         "ext-curl": "*",
         "ext-json": "*",
         "ext-openssl": "*",
 
-        "guzzlehttp/guzzle": "^7.2"
+        "guzzlehttp/guzzle": "^7.8"
     },
     "license": "MIT",
     "authors": [

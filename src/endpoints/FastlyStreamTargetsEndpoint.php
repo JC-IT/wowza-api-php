@@ -1,34 +1,24 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\endpoints;
 
 use JCIT\wowza\resources\FastlyStreamTarget;
 use JCIT\wowza\resources\FastlyStreamTargetCollection;
-use JCIT\wowza\resources\StreamTarget;
 use JCIT\wowza\resources\StreamTargetCollection;
 
-/**
- * Class FastlyStreamTargetsEndpoint
- * @package JCIT\wowza\endpoints
- */
 class FastlyStreamTargetsEndpoint extends StreamTargetEndpoint
 {
-    protected $resourcePath = 'stream_targets/fastly';
+    protected string $resourcePath = 'stream_targets/fastly';
 
-    /**
-     * @return FastlyStreamTarget
-     */
-    protected function getResourceObject(): StreamTarget
+
+    protected function getResourceObject(): FastlyStreamTarget
     {
         return new FastlyStreamTarget($this->client);
     }
 
-    /**
-     * @param \stdClass $_pagination
-     * @param array $filters
-     * @return FastlyStreamTargetCollection
-     */
-    protected function getResourceCollectionObject($_pagination, $filters = []): StreamTargetCollection
+    protected function getResourceCollectionObject($_pagination, array $filters = []): StreamTargetCollection
     {
         return new FastlyStreamTargetCollection($_pagination, $this, $filters);
     }

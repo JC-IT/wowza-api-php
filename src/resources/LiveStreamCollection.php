@@ -1,27 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\resources;
 
-use JCIT\wowza\resources\CursorCollection;
-
-/**
- * Class LiveStreamCollection
- * @package JCIT\wowza\resources
- */
 class LiveStreamCollection extends CursorCollection
 {
-    /**
-     * @return string
-     */
-    public function getCollectionResourceName()
+    public function getCollectionResourceName(): string
     {
         return 'liveStreams';
     }
 
-    /**
-     * @return LiveStream
-     */
-    protected function createResourceObject()
+    protected function createResourceObject(): LiveStream
     {
         return new LiveStream($this->client);
     }

@@ -1,65 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\resources;
 
-/**
- * Class FastlyStreamTarget
- * @package JCIT\wowza\resources
- */
 class FastlyStreamTarget extends StreamTarget
 {
-    /**
-     * @var bool
-     */
-    public $force_ssl_playback;
-
-    /**
-     * @var string
-     */
-    public $geoblock_by_location;
-
-    /**
-     * @var string
-     */
-    public $geoblock_country_codes;
-
-    /**
-     * @var bool
-     */
-    public $geoblock_enabled;
-
-    /**
-     * @var string
-     */
-    public $geoblock_ip_addresses;
-
-    /**
-     * @var string
-     */
-    public $geoblock_ip_override;
-
-    /**
-     * @var string
-     */
-    public $playback_url;
-
-    /**
-     * @var string
-     */
-    public $state;
-
-    /**
-     * @var boolean
-     */
-    public $token_auth_enabled;
-
-    /**
-     * @var string
-     */
-    public $token_auth_shared_secret;
-
-    /**
-     * @var boolean
-     */
-    public $token_auth_playlist_only;
+    public bool $force_ssl_playback;
+    public string $geoblock_by_location;
+    public string $geoblock_country_codes;
+    public bool $geoblock_enabled;
+    public string $geoblock_ip_addresses;
+    public string $geoblock_ip_override;
+    public string $playback_url;
+    public string $state;
+    public bool $token_auth_enabled;
+    public string $token_auth_shared_secret;
+    public bool $token_auth_playlist_only;
 }

@@ -1,49 +1,27 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\resources;
 
 use JCIT\wowza\endpoints\EndpointAbstract;
 
-/**
- * Class CursorCollection
- * @package JCIT\wowza\resources
- */
 abstract class CursorCollection extends BaseCollection
 {
-    /**
-     * @var EndpointAbstract
-     */
-    protected $endpoint;
-
-    /**
-     * @var array
-     */
-    protected $filters;
-
-    /**
-     * @param \stdClass $_pagination
-     * @param EndpointAbstract $endpoint
-     * @param array $filters
-     */
-    final public function __construct($_pagination, EndpointAbstract $endpoint, $filters = [])
-    {
+    final public function __construct(
+        $_pagination,
+        protected EndpointAbstract $endpoint,
+        protected array $filters = []
+    ) {
         parent::__construct($_pagination);
-
-        $this->endpoint = $endpoint;
-        $this->filters = $filters;
     }
 
-    /**
-     * @return BaseResource
-     */
-    abstract protected function createResourceObject();
+    abstract protected function createResourceObject(): BaseResource;
 
     /**
      * Return the next set of resources when available
-     *
-     * @return CursorCollection|null
      */
-    final public function next()
+    final public function next(): ?CursorCollection
     {
         if (!$this->hasNext() || !method_exists($this->endpoint, 'list')) {
             return null;
@@ -54,10 +32,8 @@ abstract class CursorCollection extends BaseCollection
 
     /**
      * Return the previous set of resources when available
-     *
-     * @return CursorCollection|null
      */
-    final public function previous()
+    final public function previous(): ?CursorCollection
     {
         if (!$this->hasPrevious() || !method_exists($this->endpoint, 'list')) {
             return null;
@@ -68,20 +44,16 @@ abstract class CursorCollection extends BaseCollection
 
     /**
      * Determine whether the collection has a next page available.
-     *
-     * @return bool
      */
-    public function hasNext()
+    public function hasNext(): bool
     {
         return isset($this->_pagination) && $this->_pagination->page < $this->_pagination->total_pages;
     }
 
     /**
      * Determine whether the collection has a previous page available.
-     *
-     * @return bool
      */
-    public function hasPrevious()
+    public function hasPrevious(): bool
     {
         return isset($this->_pagination) && $this->_pagination->page > 1;
     }

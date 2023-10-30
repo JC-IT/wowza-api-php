@@ -1,11 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\types\liveStream;
 
-/**
- * Class TranscoderType
- * @package JCIT\wowza\types\liveStream
- */
 class TranscoderType
 {
     const TRANSCODED = 'transcoded';

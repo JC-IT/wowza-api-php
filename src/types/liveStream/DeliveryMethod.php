@@ -1,11 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\types\liveStream;
 
-/**
- * Class DeliveryMethod
- * @package JCIT\wowza\types\liveStream
- */
 class DeliveryMethod
 {
     const CDN = 'cdn';

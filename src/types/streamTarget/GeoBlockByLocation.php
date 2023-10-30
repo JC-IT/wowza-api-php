@@ -1,11 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\types\streamTarget;
 
-/**
- * Class GeoBlockByLocation
- * @package JCIT\wowza\types\streamTarget
- */
 class GeoBlockByLocation
 {
     const ALLOW = 'allow';

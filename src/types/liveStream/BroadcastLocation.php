@@ -1,11 +1,9 @@
 <?php
 
+declare(strict_types=1);
+
 namespace JCIT\wowza\types\liveStream;
 
-/**
- * Class BroadcastLocation
- * @package JCIT\wowza\types\liveStream
- */
 class BroadcastLocation
 {
     const ASIA_PACIFIC_AUSTRALIA = 'asia_pacific_australia';
