@@ -22,10 +22,10 @@ class FastlyAuthToken
     public function generateToken(): string
     {
         $data = [
-            'vod' => $this->vodStreamId,
-            'ip' => $this->ipAddress,
-            'st' => $this->startTime,
-            'exp' => $this->endTime,
+            'vod' => $this->vodStreamId ?? null,
+            'ip' => $this->ipAddress ?? null,
+            'st' => $this->startTime ?? null,
+            'exp' => $this->endTime ?? null,
         ];
 
         $token = '';
