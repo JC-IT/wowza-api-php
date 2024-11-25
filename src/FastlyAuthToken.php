@@ -8,11 +8,11 @@ use JCIT\wowza\exceptions\AuthTokenException;
 
 class FastlyAuthToken
 {
-    protected int $endTime;
-    protected string $ipAddress;
-    protected int $startTime;
-    protected string $streamId;
-    protected string $vodStreamId;
+    protected int|null $endTime = null;
+    protected string|null $ipAddress = null;
+    protected int|null $startTime = null;
+    protected string|null $streamId = null;
+    protected string|null $vodStreamId = null;
 
     public function __construct(
         protected string $sharedSecret
@@ -22,10 +22,10 @@ class FastlyAuthToken
     public function generateToken(): string
     {
         $data = [
-            'vod' => $this->vodStreamId ?? null,
-            'ip' => $this->ipAddress ?? null,
-            'st' => $this->startTime ?? null,
-            'exp' => $this->endTime ?? null,
+            'vod' => $this->vodStreamId,
+            'ip' => $this->ipAddress,
+            'st' => $this->startTime,
+            'exp' => $this->endTime,
         ];
 
         $token = '';
@@ -46,31 +46,31 @@ class FastlyAuthToken
         return 'hdnts=' . $token . 'hmac=' . $signature;
     }
 
-    public function setEndTime(int $endTime): FastlyAuthToken
+    public function setEndTime(int|null $endTime): FastlyAuthToken
     {
         $this->endTime = $endTime;
         return $this;
     }
 
-    public function setIpAddress(string $ipAddress): FastlyAuthToken
+    public function setIpAddress(string|null $ipAddress): FastlyAuthToken
     {
         $this->ipAddress = $ipAddress;
         return $this;
     }
 
-    public function setStartTime(int $startTime): FastlyAuthToken
+    public function setStartTime(int|null $startTime): FastlyAuthToken
     {
         $this->startTime = $startTime;
         return $this;
     }
 
-    public function setStreamId(string $streamId): FastlyAuthToken
+    public function setStreamId(string|null $streamId): FastlyAuthToken
     {
         $this->streamId = $streamId;
         return $this;
     }
 
-    public function setVodStreamId(string $vodStreamId): FastlyAuthToken
+    public function setVodStreamId(string|null $vodStreamId): FastlyAuthToken
     {
         $this->vodStreamId = $vodStreamId;
         return $this;
