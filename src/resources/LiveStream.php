@@ -26,6 +26,7 @@ class LiveStream extends BaseResource
     public string $encoder;
     public stdClass $hosted_page;
     public string $id;
+    public string $ip_address;
     public bool $low_latency;
     public string $name;
     public string $playback_stream_name;
@@ -34,6 +35,7 @@ class LiveStream extends BaseResource
     public string $reference_id;
     public bool $save_asset;
     public stdClass $source_connection_information;
+    public string $state;
     public string $stream_source_id;
     /**
      * @var stdClass[]
