@@ -25,4 +25,5 @@ class Encoder
     const OTHER_RTMP = 'other_rtmp';
     const OTHER_RTSP = 'other_rtsp';
     const OTHER_WEBRTC = 'other_webrtc';
+    const OTHER_SRT = 'other_srt';
 }
