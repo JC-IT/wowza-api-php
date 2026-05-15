@@ -42,6 +42,9 @@ class PlaybackTokenKeysEndpoint extends CollectionEndpointAbstract
         return $this->rest_list($page, $perPage, $parameters);
     }
 
+    /**
+     * https://developer.wowza.com/docs/wowza-video/api/video/openapi/advanced_token_authentication/createplaybacktoken
+     */
     public function token(string $playback_token_key_id, int $expiration, array $data = [], array $filters = []): string
     {
         $result = $this->client->performHttpCall(
