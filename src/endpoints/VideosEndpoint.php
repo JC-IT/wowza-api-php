@@ -11,21 +11,11 @@ class VideosEndpoint extends CollectionEndpointAbstract
 {
     protected string $resourcePath = 'video';
 
-//    public function create(array $data = [], array $filters = []): LiveStream
-//    {
-//        return $this->rest_create(['live_stream' => $data], $filters);
-//    }
-//
     public function get(string $id, array $parameters = []): Video
     {
         return $this->rest_read($id, $parameters);
     }
-//
-//    public function delete(string $id, array $data = []): LiveStream
-//    {
-//        return $this->rest_delete($id, $data);
-//    }
-//
+
     protected function getResourceObject(): Video
     {
         return new Video($this->client);

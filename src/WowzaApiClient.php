@@ -14,6 +14,7 @@ use JCIT\wowza\endpoints\analytics\IngestEndpoint;
 use JCIT\wowza\endpoints\analytics\ViewersEndpoint;
 use JCIT\wowza\endpoints\FastlyStreamTargetsEndpoint;
 use JCIT\wowza\endpoints\LiveStreamEndpoint;
+use JCIT\wowza\endpoints\PlaybackTokenKeysEndpoint;
 use JCIT\wowza\endpoints\VideosEndpoint;
 use JCIT\wowza\exceptions\ApiException;
 use Psr\Http\Message\ResponseInterface;
@@ -47,6 +48,7 @@ class WowzaApiClient
     public FastlyStreamTargetsEndpoint $fastlyStreamTargets;
     public IngestEndpoint $ingestAnalytics;
     public LiveStreamEndpoint $liveStreams;
+    public PlaybackTokenKeysEndpoint $playbackTokenKeys;
     public VideosEndpoint $videos;
     public ViewersEndpoint $viewersAnalytics;
 
@@ -71,6 +73,7 @@ class WowzaApiClient
         $this->fastlyStreamTargets = new FastlyStreamTargetsEndpoint($this);
         $this->ingestAnalytics = new IngestEndpoint($this);
         $this->liveStreams = new LiveStreamEndpoint($this);
+        $this->playbackTokenKeys = new PlaybackTokenKeysEndpoint($this);
         $this->videos = new VideosEndpoint($this);
         $this->viewersAnalytics = new ViewersEndpoint($this);
     }
@@ -79,7 +82,7 @@ class WowzaApiClient
     {
         $body = (string) $response->getBody();
         if (empty($body)) {
-            throw new ApiException("No response body found.");
+            return null;
         }
 
         $object = @json_decode($body);
