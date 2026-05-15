@@ -6,6 +6,7 @@ namespace JCIT\wowza\resources;
 
 class StreamTarget extends BaseResource
 {
+    public string $asset_id;
     public string $created_at;
     public string $id;
     public string $name;

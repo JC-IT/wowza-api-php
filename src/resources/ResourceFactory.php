@@ -10,6 +10,7 @@ class ResourceFactory
 {
     public static function createFromApiResult($apiResult, BaseResource $resource): BaseResource
     {
+//        var_dump($apiResult);die();
         foreach ($apiResult as $property => $value) {
             $resource->{$property} = $value;
         }

@@ -14,6 +14,7 @@ use JCIT\wowza\endpoints\analytics\IngestEndpoint;
 use JCIT\wowza\endpoints\analytics\ViewersEndpoint;
 use JCIT\wowza\endpoints\FastlyStreamTargetsEndpoint;
 use JCIT\wowza\endpoints\LiveStreamEndpoint;
+use JCIT\wowza\endpoints\VideosEndpoint;
 use JCIT\wowza\exceptions\ApiException;
 use Psr\Http\Message\ResponseInterface;
 
@@ -22,27 +23,22 @@ class WowzaApiClient
     /**
      * Endpoint of the remote API.
      */
-    const API_ENDPOINT = 'https://api.cloud.wowza.com/api';
+    const string API_ENDPOINT = 'https://api.video.wowza.com/api';
 
-    /**
-     * Endpoint of the remote sandbox API.
-     */
-    const API_SANDBOX_ENDPOINT = 'https://sandbox.cloud.wowza.com/api';
-
-    const HTTP_GET = 'GET';
-    const HTTP_POST = 'POST';
-    const HTTP_DELETE = 'DELETE';
-    const HTTP_PATCH = 'PATCH';
-    const HTTP_PUT = 'PUT';
+    const string HTTP_GET = 'GET';
+    const string HTTP_POST = 'POST';
+    const string HTTP_DELETE = 'DELETE';
+    const string HTTP_PATCH = 'PATCH';
+    const string HTTP_PUT = 'PUT';
 
     /**
      * Default response timeout (in seconds).
      */
-    const TIMEOUT = 30;
+    const int TIMEOUT = 30;
 
     protected string $accessToken;
     protected string $apiEndpoint = self::API_ENDPOINT;
-    public string $apiVersion = 'v1.11';
+    public string $apiVersion = 'v2.0';
     protected ClientInterface $httpClient;
     protected ResponseInterface $lastResponse;
     public bool $sandbox = false;
@@ -51,6 +47,7 @@ class WowzaApiClient
     public FastlyStreamTargetsEndpoint $fastlyStreamTargets;
     public IngestEndpoint $ingestAnalytics;
     public LiveStreamEndpoint $liveStreams;
+    public VideosEndpoint $videos;
     public ViewersEndpoint $viewersAnalytics;
 
     public function __construct(ClientInterface $httpClient = null)
@@ -74,6 +71,7 @@ class WowzaApiClient
         $this->fastlyStreamTargets = new FastlyStreamTargetsEndpoint($this);
         $this->ingestAnalytics = new IngestEndpoint($this);
         $this->liveStreams = new LiveStreamEndpoint($this);
+        $this->videos = new VideosEndpoint($this);
         $this->viewersAnalytics = new ViewersEndpoint($this);
     }
 
@@ -131,6 +129,7 @@ class WowzaApiClient
 
         try {
             $response = $this->httpClient->send($request, ['http_errors' => false]);
+//            echo '<pre>' . ((string) $response->getBody()) . '</pre>';die();
             $this->lastResponse = $response;
         } catch (RequestException $e) {
             throw ApiException::createFromGuzzleException($e);

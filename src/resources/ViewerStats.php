@@ -11,5 +11,6 @@ class ViewerStats extends BaseResource
     public array $countries;
     public array $renditions;
     public array $devices;
+    public string $time_zone;
     public array $trend;
 }
