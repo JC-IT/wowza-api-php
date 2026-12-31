@@ -6,7 +6,7 @@ namespace JCIT\wowza\types\liveStream;
 
 class DeliveryMethod
 {
-    const CDN = 'cdn';
-    const PULL = 'pull';
-    const PUSH = 'push';
+    public const string PULL = 'pull';
+    public const string CDN = 'cdn';
+    public const string PUSH = 'push';
 }

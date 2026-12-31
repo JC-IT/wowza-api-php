@@ -4,108 +4,91 @@ declare(strict_types=1);
 
 namespace JCIT\wowza\endpoints;
 
-use JCIT\wowza\exceptions\ApiException;
+use JCIT\wowza\resources\Collection;
 use JCIT\wowza\resources\LiveStream;
-use JCIT\wowza\resources\LiveStreamCollection;
-use JCIT\wowza\resources\LiveStreamStats;
-use JCIT\wowza\resources\ResourceFactory;
+use JCIT\wowza\WowzaApiClient;
+use stdClass;
 
-class LiveStreamEndpoint extends CollectionEndpointAbstract
+/**
+ * @extends ResourceEndpointAbstract<LiveStream>
+ */
+class LiveStreamEndpoint extends ResourceEndpointAbstract
 {
-    protected string $resourcePath = 'live_stream';
+    protected const string COLLECTION_KEY = 'live_streams';
+    protected const string RESOURCE_KEY = 'live_stream';
 
-    public function create(array $data = [], array $filters = []): LiveStream
+    /**
+     * @param array<string, mixed> $data
+     * @param array<string, mixed> $parameters
+     */
+    public function create(array $data = [], array $parameters = []): LiveStream
     {
-        return $this->rest_create(['live_stream' => $data], $filters);
+        return $this->callForResource(WowzaApiClient::HTTP_POST, ['live_streams'], $parameters, $data);
     }
 
+    protected function createResource(stdClass $data): LiveStream
+    {
+        return new LiveStream($data);
+    }
+
+    public function delete(string $id): void
+    {
+        $this->call(WowzaApiClient::HTTP_DELETE, ['live_streams', $id]);
+    }
+
+    /**
+     * @param array<string, mixed> $parameters
+     */
     public function get(string $id, array $parameters = []): LiveStream
     {
-        return $this->rest_read($id, $parameters);
+        return $this->callForResource(WowzaApiClient::HTTP_GET, ['live_streams', $id], $parameters);
     }
 
-    public function delete(string $id, array $data = []): LiveStream
+    /**
+     * @param array<string, mixed> $parameters
+     * @return Collection<LiveStream>
+     */
+    public function list(int $page = 1, ?int $perPage = null, array $parameters = []): Collection
     {
-        return $this->rest_delete($id, $data);
+        return $this->callForCollection(['live_streams'], $page, $perPage, $parameters);
     }
 
-    protected function getResourceObject(): LiveStream
+    /**
+     * @param array<string, mixed> $data
+     * @param array<string, mixed> $parameters
+     */
+    public function patch(string $id, array $data = [], array $parameters = []): LiveStream
     {
-        return new LiveStream($this->client);
-    }
-
-    protected function getResourceCollectionObject(\stdClass|null $_pagination, array $filters = []): LiveStreamCollection
-    {
-        return new LiveStreamCollection($_pagination, $this, $filters);
-    }
-
-    public function list(int $page = 1, int $perPage = null, array $parameters = []): LiveStreamCollection
-    {
-        return $this->rest_list($page, $perPage, $parameters);
-    }
-
-    public function patch(string $id, array $data = [], array $filters = []): LiveStream
-    {
-        return $this->rest_patch($id, ['live_stream' => $data], $filters);
+        return $this->callForResource(WowzaApiClient::HTTP_PATCH, ['live_streams', $id], $parameters, $data);
     }
 
     public function regenerateConnectionCode(string $id): LiveStream
     {
-        $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/regenerate_connection_code";
-
-        $result = $this->client->performHttpCall(self::REST_PUT, $resource);
-        $result = $result->{$this->getResultResourcePath(false)};
-
-        return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
+        return $this->callForResource(WowzaApiClient::HTTP_PUT, ['live_streams', $id, 'regenerate_connection_code']);
     }
 
     public function reset(string $id): LiveStream
     {
-        $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/reset";
-
-        $result = $this->client->performHttpCall(self::REST_PUT, $resource);
-        $result = $result->{$this->getResultResourcePath(false)};
-
-        return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
+        return $this->callForResource(WowzaApiClient::HTTP_PUT, ['live_streams', $id, 'reset']);
     }
 
     public function start(string $id): LiveStream
     {
-        $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/start";
-
-        $result = $this->client->performHttpCall(self::REST_PUT, $resource);
-        $result = $result->{$this->getResultResourcePath(false)};
-
-        return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
+        return $this->callForResource(WowzaApiClient::HTTP_PUT, ['live_streams', $id, 'start']);
     }
 
     public function state(string $id): LiveStream
     {
-        $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/state";
-
-        $result = $this->client->performHttpCall(self::REST_GET, $resource);
-        $result = $result->{$this->getResultResourcePath(false)};
-
-        return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
-    }
-
-    public function stats(string $id): LiveStreamStats
-    {
-        $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/stats";
-
-        $result = $this->client->performHttpCall(self::REST_GET, $resource);
-        $result = $result->{$this->getResultResourcePath(false)};
-
-        return ResourceFactory::createFromApiResult($result, new LiveStreamStats($this->client));
+        return $this->callForResource(WowzaApiClient::HTTP_GET, ['live_streams', $id, 'state']);
     }
 
     public function stop(string $id): LiveStream
     {
-        $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/stop";
+        return $this->callForResource(WowzaApiClient::HTTP_PUT, ['live_streams', $id, 'stop']);
+    }
 
-        $result = $this->client->performHttpCall(self::REST_PUT, $resource);
-        $result = $result->{$this->getResultResourcePath(false)};
-
-        return ResourceFactory::createFromApiResult($result, new LiveStream($this->client));
+    public function thumbnailUrl(string $id): LiveStream
+    {
+        return $this->callForResource(WowzaApiClient::HTTP_GET, ['live_streams', $id, 'thumbnail_url']);
     }
 }

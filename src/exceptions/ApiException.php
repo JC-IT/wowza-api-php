@@ -4,72 +4,48 @@ declare(strict_types=1);
 
 namespace JCIT\wowza\exceptions;
 
-use GuzzleHttp\Exception\RequestException;
-use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;
+use stdClass;
 use Throwable;
 
 class ApiException extends \Exception
 {
-    public function __construct(
-        $message = "",
-        $code = 0,
-        protected $field = null,
-        protected ResponseInterface|null $response = null,
-        Throwable $previous = null
-    )
-    {
-        if (!empty($field)) {
-            $this->field = (string)$field;
-            $message .= ". Field: {$this->field}";
-        }
-
-        if (!empty($this->response)) {
-            $object = static::parseResponseBody($this->response);
-
-            if(isset($object->_links)) {
-                foreach ($object->_links as $key => $value) {
-                    $this->links[$key] = $value;
-                }
-            }
-        }
-
+    /**
+     * @param string|null $errorCode code of Wowza, for example ERR-404-RecordNotFound
+     */
+    final public function __construct(
+        string $message = '',
+        int $code = 0,
+        private readonly ?string $errorCode = null,
+        private readonly ?ResponseInterface $response = null,
+        ?Throwable $previous = null
+    ) {
         parent::__construct($message, $code, $previous);
     }
 
-    public static function createFromGuzzleException(RequestException $guzzleException, Throwable $previous = null): ApiException
+    /**
+     * Not every response is created by the API itself, for example a proxy can return HTML
+     */
+    public static function createFromResponse(ResponseInterface $response): self
     {
-        // Not all Guzzle Exceptions implement hasResponse() / getResponse()
-        if(method_exists($guzzleException, 'hasResponse') && method_exists($guzzleException, 'getResponse')) {
-            if($guzzleException->hasResponse()) {
-                return static::createFromResponse($guzzleException->getResponse());
-            }
-        }
+        $status = $response->getStatusCode();
+        $data = json_decode((string) $response->getBody());
+        $error = $data instanceof stdClass && ($data->meta ?? null) instanceof stdClass ? $data->meta : $data;
 
-        return new static($guzzleException->getMessage(), $guzzleException->getCode(), null, $previous);
-    }
+        $title = self::getString($error, 'title') ?? $response->getReasonPhrase();
+        $message = self::getString($error, 'message') ?? self::getString($error, 'description');
 
-    public static function createFromResponse(ResponseInterface $response, Throwable $previous = null): ApiException
-    {
-        $object = static::parseResponseBody($response);
-
-        $field = null;
-        if (!empty($object->field)) {
-            $field = $object->field;
-        }
-
-        return new static(
-            "Error executing API call ({$object->status}: {$object->title}): {$object->message}",
-            $response->getStatusCode(),
-            $field,
-            $response,
-            $previous
+        return new self(
+            "Error executing API call ({$status}: {$title})" . ($message === null ? '' : ": {$message}"),
+            $status,
+            self::getString($error, 'code'),
+            $response
         );
     }
 
-    public function getField(): string|null
+    public function getErrorCode(): ?string
     {
-        return $this->field;
+        return $this->errorCode;
     }
 
     public function getResponse(): ?ResponseInterface
@@ -77,25 +53,15 @@ class ApiException extends \Exception
         return $this->response;
     }
 
+    private static function getString(mixed $data, string $property): ?string
+    {
+        $value = $data instanceof stdClass ? ($data->{$property} ?? null) : null;
+
+        return is_scalar($value) && $value !== '' ? (string) $value : null;
+    }
+
     public function hasResponse(): bool
     {
         return $this->response !== null;
-    }
-
-    protected static function parseResponseBody(ResponseInterface $response): mixed
-    {
-        $body = (string) $response->getBody();
-
-        $object = @json_decode($body);
-
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            throw new static("Unable to decode Wowza response: '{$body}'.");
-        }
-
-        if (!property_exists($object, 'meta')) {
-            throw new static($object->message);
-        }
-
-        return $object->meta;
     }
 }

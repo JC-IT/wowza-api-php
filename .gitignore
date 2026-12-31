@@ -1,3 +1,5 @@
 .idea
+cghooks.lock
 composer.lock
-vendor/
+tests/_output
+vendor

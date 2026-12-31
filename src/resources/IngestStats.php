@@ -8,17 +8,19 @@ use stdClass;
 
 class IngestStats extends BaseResource
 {
-    public string $id;
     public ?stdClass $audio_codec = null;
     public ?stdClass $bits_in_rate = null;
-    public stdClass $bytes_in_rate;
-    public stdClass $connected;
-    public stdClass $frame_size;
+    public ?stdClass $bytes_in_rate = null;
+    public ?stdClass $connected = null;
     public ?stdClass $frame_rate = null;
-    public stdClass $height;
-    public stdClass $keyframe_interval;
-    public stdClass $video_codec;
-    public stdClass $width;
-    public array $stream_target_status;
-    public array $trend;
+    public ?stdClass $frame_size = null;
+    public ?stdClass $height = null;
+    public ?string $id = null;
+    public ?stdClass $keyframe_interval = null;
+    /** @var array<mixed>|stdClass|null */
+    public array|stdClass|null $stream_target_status = null;
+    /** @var array<mixed>|stdClass|null */
+    public array|stdClass|null $trend = null;
+    public ?stdClass $video_codec = null;
+    public ?stdClass $width = null;
 }

@@ -4,94 +4,60 @@ declare(strict_types=1);
 
 namespace JCIT\wowza\endpoints;
 
-use JCIT\wowza\exceptions\ApiException;
-use JCIT\wowza\resources\LiveStream;
-use JCIT\wowza\resources\LiveStreamCollection;
-use JCIT\wowza\resources\ResourceFactory;
+use JCIT\wowza\resources\Collection;
+use JCIT\wowza\resources\CustomStreamTarget;
 use JCIT\wowza\resources\StreamTarget;
-use JCIT\wowza\resources\StreamTargetCollection;
+use JCIT\wowza\resources\WowzaCdnStreamTarget;
+use JCIT\wowza\WowzaApiClient;
+use stdClass;
 
-abstract class StreamTargetEndpoint extends CollectionEndpointAbstract
+/**
+ * Stream targets of every type
+ *
+ * @extends ResourceEndpointAbstract<StreamTarget>
+ */
+class StreamTargetEndpoint extends ResourceEndpointAbstract
 {
-    protected string $resourcePath = 'stream_targets';
-    protected bool $resourcePathPluralize = false;
+    protected const string COLLECTION_KEY = 'stream_targets';
+    protected const string RESOURCE_KEY = 'stream_target';
 
-    public function create(array $data = [], array $filters = []): StreamTarget
+    protected function createResource(stdClass $data): StreamTarget
     {
-        return $this->rest_create([$this->getResultResourcePath(false) => $data], $filters);
+        return new StreamTarget($data);
     }
 
-    public function get(string $id, array $parameters = []): StreamTarget
+    /**
+     * @return StreamTarget a CustomStreamTarget or WowzaCdnStreamTarget when it is one of those types
+     */
+    public function get(string $id): StreamTarget
     {
-        return $this->rest_read($id, $parameters);
+        $result = $this->callForData(WowzaApiClient::HTTP_GET, ['stream_targets', $id]);
+
+        return match (true) {
+            isset($result->stream_target_custom) =>
+                new CustomStreamTarget($this->unwrap($result, 'stream_target_custom')),
+            isset($result->stream_target_wowza_cdn) =>
+                new WowzaCdnStreamTarget($this->unwrap($result, 'stream_target_wowza_cdn')),
+            isset($result->stream_target_facebook) =>
+                new StreamTarget($this->unwrap($result, 'stream_target_facebook')),
+            default => new StreamTarget($this->unwrap($result, 'stream_target_linkedin')),
+        };
     }
 
-    protected function getResourceObject(): StreamTarget
+    /**
+     * @param array<string, mixed> $parameters
+     * @return Collection<StreamTarget>
+     */
+    public function list(int $page = 1, ?int $perPage = null, array $parameters = []): Collection
     {
-        return new StreamTarget($this->client);
-    }
-
-    protected function getResourceCollectionObject($_pagination, array $filters = []): StreamTargetCollection
-    {
-        return new StreamTargetCollection($_pagination, $this, $filters);
-    }
-
-    public function delete(string $id, array $data = []): StreamTarget
-    {
-        return $this->rest_delete($id, $data);
-    }
-
-    public function getResultResourcePath($pluralize = null): string
-    {
-        $path = parent::getResultResourcePath(false);
-
-        if ($pluralize === false) {
-            $explodedPath = explode('/', $path);
-            $explodedPath[0] = rtrim($explodedPath[0], 's');
-            $path = implode('/', $explodedPath);
-        }
-
-        return str_replace('/', '_', $path);
-    }
-
-    public function list(int $page = 1, int $perPage = null, array $parameters = []): StreamTargetCollection
-    {
-        return $this->rest_list($page, $perPage, $parameters);
-    }
-
-    public function patch(string $id, array $data = [], array $filters = []): StreamTarget
-    {
-        return $this->rest_patch($id, [$this->getResultResourcePath(false) => $data], $filters);
+        return $this->callForCollection(['stream_targets'], $page, $perPage, $parameters);
     }
 
     public function regenerateConnectionCode(string $id): StreamTarget
     {
-        $resource = "{$this->getResourcePath()}/" . urlencode($id) . "/regenerate_connection_code";
-
-        $result = $this->client->performHttpCall(self::REST_PUT, $resource);
-
-        return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
-    }
-
-    public function currentMetrics(string $id): StreamTarget
-    {
-        $baseResourcePath = explode('/', $this->getResourcePath())[0];
-
-        $resource = "{$baseResourcePath}/" . urlencode($id) . "/metrics/current";
-
-        $result = $this->client->performHttpCall(self::REST_GET, $resource);
-
-        return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
-    }
-
-    public function historicMetrics(string $id): StreamTarget
-    {
-        $baseResourcePath = explode('/', $this->getResourcePath())[0];
-
-        $resource = "{$baseResourcePath}/" . urlencode($id) . "/metrics/historic";
-
-        $result = $this->client->performHttpCall(self::REST_GET, $resource);
-
-        return ResourceFactory::createFromApiResult($result, $this->getResourceObject());
+        return $this->callForResource(
+            WowzaApiClient::HTTP_PUT,
+            ['stream_targets', $id, 'regenerate_connection_code']
+        );
     }
 }

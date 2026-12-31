@@ -6,9 +6,9 @@ namespace JCIT\wowza\types\liveStream;
 
 class State
 {
-    const STARTED = 'started';
-    const STOPPED = 'stopped';
-    const STARTING = 'starting';
-    const STOPPING = 'stopping';
-    const RESETTING = 'resetting';
+    public const string STARTING = 'starting';
+    public const string STOPPING = 'stopping';
+    public const string STARTED = 'started';
+    public const string STOPPED = 'stopped';
+    public const string RESETTING = 'resetting';
 }

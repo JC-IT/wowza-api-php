@@ -4,21 +4,24 @@ declare(strict_types=1);
 
 namespace JCIT\wowza\endpoints\analytics;
 
-use JCIT\wowza\endpoints\AnalyticsEndpoint;
+use JCIT\wowza\endpoints\EndpointAbstract;
 use JCIT\wowza\resources\IngestStats;
-use JCIT\wowza\resources\ResourceFactory;
+use JCIT\wowza\WowzaApiClient;
 
-class IngestEndpoint extends AnalyticsEndpoint
+class IngestEndpoint extends EndpointAbstract
 {
-    protected string $subResourcePath = 'ingest';
-
+    /**
+     * @param array<string, mixed> $parameters
+     */
     public function liveStream(string $id, array $parameters = []): IngestStats
     {
-        $resource = "{$this->getResourcePath()}/live_streams/" . urlencode($id) . $this->buildQueryString($parameters);
-
-        $result = $this->client->performHttpCall(self::REST_GET, $resource);
-        $result = $result->live_stream;
-
-        return ResourceFactory::createFromApiResult($result, new IngestStats($this->client));
+        return new IngestStats(
+            $this->callForData(
+                WowzaApiClient::HTTP_GET,
+                ['analytics', 'ingest', 'live_streams', $id],
+                $parameters,
+                key: 'live_stream'
+            )
+        );
     }
 }

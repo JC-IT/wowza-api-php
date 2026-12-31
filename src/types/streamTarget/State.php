@@ -6,6 +6,6 @@ namespace JCIT\wowza\types\streamTarget;
 
 class State
 {
-    const ACTIVATED = 'activated';
-    const ARCHIVED = 'archived';
+    public const string ACTIVATED = 'activated';
+    public const string ARCHIVED = 'archived';
 }

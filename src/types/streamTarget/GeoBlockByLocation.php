@@ -6,7 +6,7 @@ namespace JCIT\wowza\types\streamTarget;
 
 class GeoBlockByLocation
 {
-    const ALLOW = 'allow';
-    const DENY = 'deny';
-    const DISABLED = 'disabled';
+    public const string ALLOW = 'allow';
+    public const string DENY = 'deny';
+    public const string DISABLED = 'disabled';
 }

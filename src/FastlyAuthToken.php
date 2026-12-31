@@ -15,7 +15,7 @@ class FastlyAuthToken
     protected string|null $vodStreamId = null;
 
     public function __construct(
-        protected string $sharedSecret
+        #[\SensitiveParameter] protected string $sharedSecret
     ) {
     }
 
@@ -29,7 +29,7 @@ class FastlyAuthToken
         ];
 
         $token = '';
-        foreach(array_filter($data) as $key => $value) {
+        foreach (array_filter($data) as $key => $value) {
             $token .= $key . '=' . $value . '~';
         }
 

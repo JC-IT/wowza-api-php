@@ -6,6 +6,6 @@ namespace JCIT\wowza\types\liveStream;
 
 class TranscoderType
 {
-    const TRANSCODED = 'transcoded';
-    const PASSTHROUGH = 'passthrough';
+    public const string TRANSCODED = 'transcoded';
+    public const string PASSTHROUGH = 'passthrough';
 }

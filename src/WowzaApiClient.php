@@ -7,52 +7,84 @@ namespace JCIT\wowza;
 use Composer\CaBundle\CaBundle;
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
-use GuzzleHttp\Exception\RequestException;
+use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\RequestOptions;
+use JCIT\wowza\endpoints\analytics\EngagementEndpoint;
 use JCIT\wowza\endpoints\analytics\IngestEndpoint;
+use JCIT\wowza\endpoints\analytics\PopularityEndpoint;
+use JCIT\wowza\endpoints\analytics\QualityOfExperienceEndpoint;
 use JCIT\wowza\endpoints\analytics\ViewersEndpoint;
-use JCIT\wowza\endpoints\FastlyStreamTargetsEndpoint;
+use JCIT\wowza\endpoints\CategoryEndpoint;
+use JCIT\wowza\endpoints\CustomStreamTargetEndpoint;
 use JCIT\wowza\endpoints\LiveStreamEndpoint;
-use JCIT\wowza\endpoints\PlaybackTokenKeysEndpoint;
-use JCIT\wowza\endpoints\VideosEndpoint;
+use JCIT\wowza\endpoints\OutputStreamTargetEndpoint;
+use JCIT\wowza\endpoints\PlaybackTokenKeyEndpoint;
+use JCIT\wowza\endpoints\PropertyEndpoint;
+use JCIT\wowza\endpoints\RealTimeStreamEndpoint;
+use JCIT\wowza\endpoints\ScheduleEndpoint;
+use JCIT\wowza\endpoints\StreamSourceEndpoint;
+use JCIT\wowza\endpoints\StreamTargetEndpoint;
+use JCIT\wowza\endpoints\TranscoderEndpoint;
+use JCIT\wowza\endpoints\TranscoderOutputEndpoint;
+use JCIT\wowza\endpoints\TranscoderUptimeEndpoint;
+use JCIT\wowza\endpoints\UsageEndpoint;
+use JCIT\wowza\endpoints\VideoEndpoint;
+use JCIT\wowza\endpoints\WowzaCdnStreamTargetEndpoint;
+use JCIT\wowza\endpoints\WowzaStreamSourceEndpoint;
 use JCIT\wowza\exceptions\ApiException;
 use Psr\Http\Message\ResponseInterface;
+use stdClass;
 
+/**
+ * Client for the REST API of Wowza Video: https://developer.wowza.com/docs/wowza-video/api/video/openapi
+ */
 class WowzaApiClient
 {
-    /**
-     * Endpoint of the remote API.
-     */
-    const string API_ENDPOINT = 'https://api.video.wowza.com/api';
+    public const string API_ENDPOINT = 'https://api.video.wowza.com/api';
+    public const string API_VERSION = 'v2.0';
 
-    const string HTTP_GET = 'GET';
-    const string HTTP_POST = 'POST';
-    const string HTTP_DELETE = 'DELETE';
-    const string HTTP_PATCH = 'PATCH';
-    const string HTTP_PUT = 'PUT';
+    public const string HTTP_DELETE = 'DELETE';
+    public const string HTTP_GET = 'GET';
+    public const string HTTP_PATCH = 'PATCH';
+    public const string HTTP_POST = 'POST';
+    public const string HTTP_PUT = 'PUT';
 
     /**
      * Default response timeout (in seconds).
      */
-    const int TIMEOUT = 30;
+    public const int TIMEOUT = 30;
 
-    protected string $accessToken;
-    protected string $apiEndpoint = self::API_ENDPOINT;
-    public string $apiVersion = 'v2.0';
-    protected ClientInterface $httpClient;
-    protected ResponseInterface $lastResponse;
-    public bool $sandbox = false;
+    public readonly CategoryEndpoint $categories;
+    public readonly CustomStreamTargetEndpoint $customStreamTargets;
+    public readonly EngagementEndpoint $engagementAnalytics;
+    public readonly IngestEndpoint $ingestAnalytics;
+    public readonly LiveStreamEndpoint $liveStreams;
+    public readonly OutputStreamTargetEndpoint $outputStreamTargets;
+    public readonly PlaybackTokenKeyEndpoint $playbackTokenKeys;
+    public readonly PopularityEndpoint $popularityAnalytics;
+    public readonly QualityOfExperienceEndpoint $qualityOfExperienceAnalytics;
+    public readonly RealTimeStreamEndpoint $realTimeStreams;
+    public readonly ScheduleEndpoint $schedules;
+    public readonly StreamSourceEndpoint $streamSources;
+    public readonly PropertyEndpoint $streamTargetProperties;
+    public readonly StreamTargetEndpoint $streamTargets;
+    public readonly TranscoderOutputEndpoint $transcoderOutputs;
+    public readonly PropertyEndpoint $transcoderProperties;
+    public readonly TranscoderEndpoint $transcoders;
+    public readonly TranscoderUptimeEndpoint $transcoderUptimes;
+    public readonly UsageEndpoint $usage;
+    public readonly VideoEndpoint $videos;
+    public readonly ViewersEndpoint $viewersAnalytics;
+    public readonly WowzaCdnStreamTargetEndpoint $wowzaCdnStreamTargets;
+    public readonly WowzaStreamSourceEndpoint $wowzaStreamSources;
 
-    /** Endpoints */
-    public FastlyStreamTargetsEndpoint $fastlyStreamTargets;
-    public IngestEndpoint $ingestAnalytics;
-    public LiveStreamEndpoint $liveStreams;
-    public PlaybackTokenKeysEndpoint $playbackTokenKeys;
-    public VideosEndpoint $videos;
-    public ViewersEndpoint $viewersAnalytics;
+    private string $accessToken = '';
+    private string $apiEndpoint = self::API_ENDPOINT;
+    private readonly ClientInterface $httpClient;
+    private ?ResponseInterface $lastResponse = null;
 
-    public function __construct(ClientInterface $httpClient = null)
+    public function __construct(?ClientInterface $httpClient = null)
     {
         $this->httpClient = $httpClient
             ?? new Client([
@@ -60,7 +92,29 @@ class WowzaApiClient
                 RequestOptions::TIMEOUT => self::TIMEOUT,
             ]);
 
-        $this->initializeEndpoints();
+        $this->categories = new CategoryEndpoint($this);
+        $this->customStreamTargets = new CustomStreamTargetEndpoint($this);
+        $this->engagementAnalytics = new EngagementEndpoint($this);
+        $this->ingestAnalytics = new IngestEndpoint($this);
+        $this->liveStreams = new LiveStreamEndpoint($this);
+        $this->outputStreamTargets = new OutputStreamTargetEndpoint($this);
+        $this->playbackTokenKeys = new PlaybackTokenKeyEndpoint($this);
+        $this->popularityAnalytics = new PopularityEndpoint($this);
+        $this->qualityOfExperienceAnalytics = new QualityOfExperienceEndpoint($this);
+        $this->realTimeStreams = new RealTimeStreamEndpoint($this);
+        $this->schedules = new ScheduleEndpoint($this);
+        $this->streamSources = new StreamSourceEndpoint($this);
+        $this->streamTargetProperties = new PropertyEndpoint($this, 'stream_targets');
+        $this->streamTargets = new StreamTargetEndpoint($this);
+        $this->transcoderOutputs = new TranscoderOutputEndpoint($this);
+        $this->transcoderProperties = new PropertyEndpoint($this, 'transcoders');
+        $this->transcoders = new TranscoderEndpoint($this);
+        $this->transcoderUptimes = new TranscoderUptimeEndpoint($this);
+        $this->usage = new UsageEndpoint($this);
+        $this->videos = new VideoEndpoint($this);
+        $this->viewersAnalytics = new ViewersEndpoint($this);
+        $this->wowzaCdnStreamTargets = new WowzaCdnStreamTargetEndpoint($this);
+        $this->wowzaStreamSources = new WowzaStreamSourceEndpoint($this);
     }
 
     public function getLastResponse(): ?ResponseInterface
@@ -68,98 +122,75 @@ class WowzaApiClient
         return $this->lastResponse;
     }
 
-    protected function initializeEndpoints(): void
+    private function parseResponse(ResponseInterface $response): ?stdClass
     {
-        $this->fastlyStreamTargets = new FastlyStreamTargetsEndpoint($this);
-        $this->ingestAnalytics = new IngestEndpoint($this);
-        $this->liveStreams = new LiveStreamEndpoint($this);
-        $this->playbackTokenKeys = new PlaybackTokenKeysEndpoint($this);
-        $this->videos = new VideosEndpoint($this);
-        $this->viewersAnalytics = new ViewersEndpoint($this);
-    }
-
-    private function parseResponseBody(ResponseInterface $response): \stdClass|null
-    {
-        $body = (string) $response->getBody();
-        if (empty($body)) {
-            return null;
-        }
-
-        $object = @json_decode($body);
-
-        if (json_last_error() !== JSON_ERROR_NONE) {
-            throw new ApiException("Unable to decode Wowza response: '{$body}'.");
-        }
-
         if ($response->getStatusCode() >= 400) {
             throw ApiException::createFromResponse($response);
         }
 
-        return $object;
+        $body = (string) $response->getBody();
+        if ($body === '') {
+            return null;
+        }
+
+        $data = json_decode($body);
+        if (!$data instanceof stdClass) {
+            throw new ApiException(
+                'Unable to decode the response of Wowza.',
+                $response->getStatusCode(),
+                response: $response
+            );
+        }
+
+        return $data;
     }
 
     /**
-     * @param $httpMethod
-     * @param $apiMethod
-     * @param null $httpBody
-     * @return mixed
+     * For calls that are not supported by the endpoints
+     *
+     * @param string $path relative to the version, with the query string
+     * @param string|null $body JSON
      * @throws ApiException
      */
-    public function performHttpCall($httpMethod, $apiMethod, $httpBody = null)
+    public function performHttpCall(string $httpMethod, string $path, ?string $body = null): ?stdClass
     {
-        $url = $this->apiEndpoint . "/" . $this->apiVersion . "/" . $apiMethod;
-
-        return $this->performHttpCallToFullUrl($httpMethod, $url, $httpBody);
-    }
-
-    public function performHttpCallToFullUrl($httpMethod, $url, $httpBody = null)
-    {
-        if (empty($this->accessToken)) {
-            throw new ApiException("You must have set an access token.");
+        if ($this->accessToken === '') {
+            throw new ApiException('You must have set an access token.');
         }
 
-//        $path = rtrim(parse_url($url)['path'], '/');
-//        $timestamp = (new \DateTime())->getTimestamp();
-//        $signature = hash_hmac('sha256', implode(':', [$timestamp, $path, $this->apiKey]), $this->apiKey);
+        $request = new Request(
+            $httpMethod,
+            $this->apiEndpoint . '/' . self::API_VERSION . '/' . $path,
+            [
+                'Accept' => 'application/json',
+                'Authorization' => 'Bearer ' . $this->accessToken,
+                'Content-Type' => 'application/json',
+            ],
+            $body
+        );
 
-        $headers = [
-            'Accept' => 'application/json',
-            'Content-Type' => 'application/json',
-            'Authorization' => 'Bearer ' . $this->accessToken,
-        ];
-
-        $request = new Request($httpMethod, $url, $headers, $httpBody);
-
+        $this->lastResponse = null;
         try {
-            $response = $this->httpClient->send($request, ['http_errors' => false]);
-//            echo '<pre>' . ((string) $response->getBody()) . '</pre>';die();
-            $this->lastResponse = $response;
-        } catch (RequestException $e) {
-            throw ApiException::createFromGuzzleException($e);
+            $this->lastResponse = $this->httpClient->send($request, [RequestOptions::HTTP_ERRORS => false]);
+        } catch (GuzzleException $e) {
+            throw new ApiException($e->getMessage(), $e->getCode(), previous: $e);
         }
 
-        if (!$response) {
-            throw new ApiException("Did not receive API response.");
-        }
-
-        return $this->parseResponseBody($response);
+        return $this->parseResponse($this->lastResponse);
     }
 
-    public function setApiEndpoint(string $apiEndpoint): WowzaApiClient
+    /**
+     * @param string $accessToken the JSON web token (JWT) of Wowza Video
+     */
+    public function setAccessToken(#[\SensitiveParameter] string $accessToken): self
     {
-        $this->apiEndpoint = rtrim(trim($apiEndpoint), '/');
+        $this->accessToken = trim($accessToken);
         return $this;
     }
 
-    public function setAccessToken(string $accessToken): WowzaApiClient
+    public function setApiEndpoint(string $apiEndpoint): self
     {
-        $accessToken = trim($accessToken);
-
-//        if (!preg_match('/^\w{64}$/', $accessKey)) {
-//            throw new ApiException("Invalid access key: '{$accessKey}'. An access key must be 64 characters long.");
-//        }
-
-        $this->accessToken = $accessToken;
+        $this->apiEndpoint = rtrim(trim($apiEndpoint), '/');
         return $this;
     }
 }

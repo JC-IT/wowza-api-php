@@ -6,9 +6,9 @@ namespace JCIT\wowza\resources;
 
 class PlaybackTokenKey extends BaseResource
 {
-    public string $created_at;
-    public string $id;
-    public string $name;
-    public string $organization_id;
-    public string $value;
+    public ?string $created_at = null;
+    public ?string $id = null;
+    public ?string $name = null;
+    public ?string $organization_id = null;
+    public ?string $value = null;
 }
