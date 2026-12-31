@@ -1,0 +1,4857 @@
+{
+    "version": "v2.0",
+    "operations": {
+        "DELETE /assets/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /categories/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /live_streams/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /playback_tokens/keys/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /players/{player_id}/urls/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /real_time/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /recordings/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /schedules/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /stream_sources/wowza/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /stream_targets/custom/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /stream_targets/wowza_cdn/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /stream_targets/{stream_target_id}/properties/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /transcoders/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /transcoders/{transcoder_id}/outputs/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /transcoders/{transcoder_id}/outputs/{output_id}/output_stream_targets/{stream_target_id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /transcoders/{transcoder_id}/properties/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /videos/{id}": {
+            "request": [],
+            "response": []
+        },
+        "DELETE /vod_streams/{id}": {
+            "request": [],
+            "response": []
+        },
+        "GET /analytics/engagement/vod_streams/{id}": {
+            "request": [],
+            "response": {
+                "vod_stream": {
+                    "avg_percentage_watched": "integer",
+                    "avg_seconds_watched": "integer",
+                    "completion_rate": "integer",
+                    "duration_ms": "integer",
+                    "id": "string",
+                    "limits": "object",
+                    "play_rate": "integer",
+                    "total_seconds_watched": "integer",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/ingest/live_streams/{id}": {
+            "request": [],
+            "response": {
+                "live_stream": {
+                    "audio_codec": "object",
+                    "bits_in_rate": "object",
+                    "bytes_in_rate": "object",
+                    "connected": "object",
+                    "frame_rate": "object",
+                    "frame_size": "object",
+                    "height": "object",
+                    "id": "string",
+                    "keyframe_interval": "object",
+                    "stream_target_status": "array",
+                    "trend": "object",
+                    "video_codec": "object",
+                    "width": "object"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /analytics/popularity/live_streams/{id}": {
+            "request": [],
+            "response": {
+                "live_stream": {
+                    "displays": "integer",
+                    "id": "string",
+                    "limits": "object",
+                    "plays": "integer",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/popularity/vod_streams/{id}": {
+            "request": [],
+            "response": {
+                "vod_stream": {
+                    "displays": "integer",
+                    "id": "string",
+                    "limits": "object",
+                    "plays": "integer",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/error_density/account": {
+            "request": [],
+            "response": {
+                "account": {
+                    "error_density": "integer",
+                    "limits": "object",
+                    "time_zone": "string",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/error_density/media/{id}": {
+            "request": [],
+            "response": {
+                "media": {
+                    "error_density": "integer",
+                    "limits": "object",
+                    "time_zone": "string",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/error_free_sessions/account": {
+            "request": [],
+            "response": {
+                "account": {
+                    "error_free_sessions": "integer",
+                    "limits": "object",
+                    "time_zone": "string",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/error_free_sessions/media/{id}": {
+            "request": [],
+            "response": {
+                "account": {
+                    "error_free_sessions": "integer",
+                    "limits": "object",
+                    "time_zone": "string",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/errors/detail/media/{error_code}": {
+            "request": [],
+            "response": {
+                "code": "string",
+                "name": "string",
+                "type": "string",
+                "media[]": {
+                    "count": "integer",
+                    "id": "string",
+                    "playback_type": "string"
+                },
+                "limits": {
+                    "from": "string",
+                    "limit": "integer",
+                    "max_page": "integer",
+                    "page": "integer",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /analytics/qoe/errors/detail/message/{error_code}": {
+            "request": [],
+            "response": {
+                "code": "string",
+                "name": "string",
+                "type": "string",
+                "message[]": {
+                    "count": "integer",
+                    "text": "string"
+                },
+                "limits": {
+                    "from": "string",
+                    "limit": "integer",
+                    "max_page": "integer",
+                    "page": "integer",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /analytics/qoe/errors/detail/resources/{error_code}": {
+            "request": [],
+            "response": {
+                "code": "string",
+                "resource": {
+                    "count": "integer",
+                    "limits": "object",
+                    "name": "string",
+                    "type": "string",
+                    "url": "string"
+                }
+            }
+        },
+        "GET /analytics/qoe/errors/drilldown": {
+            "request": [],
+            "response": {
+                "error": {
+                    "avg_retry_count": "number",
+                    "code": "string",
+                    "name": "string",
+                    "session_count": "integer",
+                    "total_count": "integer",
+                    "trend": "array",
+                    "type": "string"
+                },
+                "limits": {
+                    "from": "string",
+                    "limit": "integer",
+                    "max_page": "integer",
+                    "page": "integer",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /analytics/qoe/errors/drilldown_trend/{error_code}": {
+            "request": [],
+            "response": {
+                "error": {
+                    "code": "string",
+                    "limits": "object",
+                    "name": "string",
+                    "trend": "object",
+                    "type": "string"
+                }
+            }
+        },
+        "GET /analytics/qoe/rebuffer_count/account": {
+            "request": [],
+            "response": {
+                "account": {
+                    "limits": "object",
+                    "rebuffer_per_view": "integer",
+                    "time_zone": "string",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/rebuffer_count/drilldown": {
+            "request": [],
+            "response": {
+                "media": {
+                    "devices": "object",
+                    "id": "string",
+                    "limits": "object",
+                    "playback_type": "string",
+                    "plays": "integer",
+                    "rebuffer_count": "number"
+                }
+            }
+        },
+        "GET /analytics/qoe/rebuffer_count/drilldown_trend/{ids}": {
+            "request": [],
+            "response": {
+                "media": {
+                    "id": "string",
+                    "limits": "object",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/rebuffer_count/media/{id}": {
+            "request": [],
+            "response": {
+                "media": {
+                    "limits": "object",
+                    "rebuffer_per_view": "integer",
+                    "time_zone": "string",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/rebuffer_time/account": {
+            "request": [],
+            "response": {
+                "account": {
+                    "limits": "object",
+                    "rebuffer_time": "integer",
+                    "time_zone": "string",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/rebuffer_time/drilldown": {
+            "request": [],
+            "response": {
+                "media": {
+                    "devices": "object",
+                    "id": "string",
+                    "limits": "object",
+                    "playback_type": "string",
+                    "plays": "integer",
+                    "rebuffer_time": "number"
+                }
+            }
+        },
+        "GET /analytics/qoe/rebuffer_time/drilldown_trend/{ids}": {
+            "request": [],
+            "response": {
+                "media": {
+                    "id": "string",
+                    "limits": "object",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/rebuffer_time/media/{id}": {
+            "request": [],
+            "response": {
+                "media": {
+                    "limits": "object",
+                    "rebuffer_time": "integer",
+                    "time_zone": "string",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/video_start_time/account": {
+            "request": [],
+            "response": {
+                "account": {
+                    "average": "integer",
+                    "limits": "object",
+                    "quantile_25": "integer",
+                    "quantile_50": "integer",
+                    "quantile_75": "integer",
+                    "quantile_95": "integer",
+                    "quantile_99": "integer",
+                    "time_zone": "string",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/video_start_time/drilldown": {
+            "request": [],
+            "response": {
+                "media": {
+                    "devices": "object",
+                    "id": "string",
+                    "limits": "object",
+                    "playback_type": "string",
+                    "plays": "integer",
+                    "video_start_time": "number"
+                }
+            }
+        },
+        "GET /analytics/qoe/video_start_time/drilldown_trend/{ids}": {
+            "request": [],
+            "response": {
+                "media": {
+                    "id": "string",
+                    "limits": "object",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/qoe/video_start_time/media/{id}": {
+            "request": [],
+            "response": {
+                "account": {
+                    "average": "integer",
+                    "limits": "object",
+                    "quantile_25": "integer",
+                    "quantile_50": "integer",
+                    "quantile_75": "integer",
+                    "quantile_95": "integer",
+                    "quantile_99": "integer",
+                    "time_zone": "string",
+                    "trend": "object"
+                }
+            }
+        },
+        "GET /analytics/viewers/account": {
+            "request": [],
+            "response": {
+                "account": {
+                    "countries": "object",
+                    "devices": "object",
+                    "limits": "object",
+                    "renditions": "object",
+                    "time_zone": "string",
+                    "trend": "object",
+                    "viewers": "integer"
+                }
+            }
+        },
+        "GET /analytics/viewers/account/total": {
+            "request": [],
+            "response": {
+                "account": {
+                    "countries": "object",
+                    "devices": "object",
+                    "limits": "object",
+                    "renditions": "object",
+                    "time_zone": "string",
+                    "viewers": "integer"
+                }
+            }
+        },
+        "GET /analytics/viewers/live_streams": {
+            "request": [],
+            "response": {
+                "live_streams[]": {
+                    "id": "string",
+                    "viewers": "integer"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /analytics/viewers/live_streams/{id}": {
+            "request": [],
+            "response": {
+                "live_stream": {
+                    "countries": "object",
+                    "devices": "object",
+                    "id": "string",
+                    "limits": "object",
+                    "renditions": "object",
+                    "time_zone": "string",
+                    "trend": "object",
+                    "viewers": "integer"
+                }
+            }
+        },
+        "GET /analytics/viewers/live_streams/{id}/total": {
+            "request": [],
+            "response": {
+                "live_stream": {
+                    "countries": "object",
+                    "devices": "object",
+                    "id": "string",
+                    "limits": "object",
+                    "renditions": "object",
+                    "time_zone": "string",
+                    "viewers": "integer"
+                }
+            }
+        },
+        "GET /analytics/viewers/stream_targets/{id}": {
+            "request": [],
+            "response": {
+                "stream_target": {
+                    "countries": "object",
+                    "devices": "object",
+                    "id": "string",
+                    "limits": "object",
+                    "renditions": "object",
+                    "time_zone": "string",
+                    "trend": "object",
+                    "viewers": "integer"
+                }
+            }
+        },
+        "GET /analytics/viewers/stream_targets/{id}/total": {
+            "request": [],
+            "response": {
+                "stream_target": {
+                    "countries": "object",
+                    "devices": "object",
+                    "id": "string",
+                    "limits": "object",
+                    "renditions": "object",
+                    "time_zone": "string",
+                    "viewers": "integer"
+                }
+            }
+        },
+        "GET /analytics/viewers/vod_streams": {
+            "request": [],
+            "response": {
+                "vod_streams[]": {
+                    "id": "string",
+                    "viewers": "integer"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /analytics/viewers/vod_streams/{id}": {
+            "request": [],
+            "response": {
+                "vod_stream": {
+                    "countries": "object",
+                    "devices": "object",
+                    "id": "string",
+                    "limits": "object",
+                    "renditions": "object",
+                    "time_zone": "string",
+                    "trend": "object",
+                    "viewers": "integer"
+                }
+            }
+        },
+        "GET /analytics/viewers/vod_streams/{id}/total": {
+            "request": [],
+            "response": {
+                "vod_stream": {
+                    "countries": "object",
+                    "devices": "object",
+                    "id": "string",
+                    "limits": "object",
+                    "renditions": "object",
+                    "time_zone": "string",
+                    "viewers": "integer"
+                }
+            }
+        },
+        "GET /asset_tags": {
+            "request": [],
+            "response": {
+                "asset_tags[]": "mixed"
+            }
+        },
+        "GET /assets": {
+            "request": [],
+            "response": {
+                "assets[]": {
+                    "created_at": "string",
+                    "download_url": "string",
+                    "file_name": "string",
+                    "file_size": "integer",
+                    "id": "string",
+                    "name": "string",
+                    "playback_url": "string",
+                    "processing_percentage": "integer",
+                    "published": "boolean",
+                    "reason": "string",
+                    "state": [
+                        "uploading",
+                        "processing",
+                        "completed",
+                        "failed"
+                    ],
+                    "thumbnail_url": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /assets/{id}": {
+            "request": [],
+            "response": {
+                "asset": {
+                    "available_renditions": "array",
+                    "average_view_time": "integer",
+                    "created_at": "string",
+                    "description": "string",
+                    "download_url": "string",
+                    "duration": "integer",
+                    "file_name": "string",
+                    "file_size": "integer",
+                    "hosted_page": "object",
+                    "id": "string",
+                    "name": "string",
+                    "playback_url": "string",
+                    "player_embed_code": "string",
+                    "processing_percentage": "integer",
+                    "published": "boolean",
+                    "reason": "string",
+                    "recording_id": "string",
+                    "state": [
+                        "uploading",
+                        "processing",
+                        "completed",
+                        "failed"
+                    ],
+                    "tags": "array",
+                    "thumbnail_url": "string",
+                    "total_storage_size": "integer",
+                    "total_viewing_time": "integer",
+                    "unique_viewers": "integer",
+                    "updated_at": "string",
+                    "upload_url": "string",
+                    "vod_stream_id": "string"
+                }
+            }
+        },
+        "GET /categories": {
+            "request": [],
+            "response": {
+                "categories[]": {
+                    "category": "object"
+                },
+                "pagination": {
+                    "page": "integer",
+                    "page_first_index": "integer",
+                    "page_last_index": "integer",
+                    "payload_version": "number",
+                    "per_page": "integer",
+                    "total_pages": "integer",
+                    "total_records": "integer"
+                }
+            }
+        },
+        "GET /categories/{id}": {
+            "request": [],
+            "response": {
+                "category": {
+                    "description": "string",
+                    "id": "string",
+                    "name": "string",
+                    "parent_id": "string"
+                }
+            }
+        },
+        "GET /live_streams": {
+            "request": [],
+            "response": {
+                "live_streams[]": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "state": [
+                        "starting",
+                        "stopping",
+                        "started",
+                        "stopped",
+                        "resetting"
+                    ],
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /live_streams/{id}": {
+            "request": [],
+            "response": {
+                "live_stream": {
+                    "aspect_ratio_height": "integer",
+                    "aspect_ratio_width": "integer",
+                    "asset_id": "string",
+                    "billing_mode": [
+                        "pay_as_you_go",
+                        "twentyfour_seven"
+                    ],
+                    "broadcast_location": [
+                        "asia_pacific_australia",
+                        "asia_pacific_india",
+                        "asia_pacific_japan",
+                        "asia_pacific_singapore",
+                        "asia_pacific_s_korea",
+                        "asia_pacific_taiwan",
+                        "eu_belgium",
+                        "eu_germany",
+                        "eu_ireland",
+                        "south_america_brazil",
+                        "us_central_iowa",
+                        "us_east_s_carolina",
+                        "us_east_virginia",
+                        "us_west_california",
+                        "us_west_oregon"
+                    ],
+                    "closed_caption_type": [
+                        "none",
+                        "passthrough",
+                        "cea_608_on_text",
+                        "cea_708_on_text",
+                        "cea_608_708_on_text",
+                        "on_text_608",
+                        "on_text_708",
+                        "on_text_608_708",
+                        "cea",
+                        "on_text",
+                        "both"
+                    ],
+                    "connection_code": "string",
+                    "connection_code_expires_at": "string",
+                    "countdown": "boolean",
+                    "countdown_at": "string",
+                    "countdown_timezone": "string",
+                    "created_at": "string",
+                    "delivery_method": [
+                        "pull",
+                        "cdn",
+                        "push"
+                    ],
+                    "delivery_protocols": "array",
+                    "description": "string",
+                    "direct_playback_urls": "object",
+                    "embed_code": "string",
+                    "encoder": [
+                        "wowza_clearcaster",
+                        "wowza_gocoder",
+                        "wowza_streaming_engine",
+                        "media_ds",
+                        "axis",
+                        "epiphan",
+                        "file",
+                        "hauppauge",
+                        "jvc",
+                        "live_u",
+                        "matrox",
+                        "newtek_tricaster",
+                        "osprey",
+                        "sony",
+                        "telestream_wirecast",
+                        "teradek_cube",
+                        "vmix",
+                        "x_split",
+                        "ipcamera",
+                        "other_rtmp",
+                        "other_rtsp",
+                        "other_webrtc",
+                        "other_udp",
+                        "other_srt"
+                    ],
+                    "flowplayer": "boolean",
+                    "hls_playback_url": "string",
+                    "hosted_page": "object",
+                    "id": "string",
+                    "logo_image_url": "string",
+                    "logo_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "low_latency": "boolean",
+                    "name": "string",
+                    "playback_stream_name": "string",
+                    "player": "object",
+                    "player_id": "string",
+                    "player_type": [
+                        "wowza_flowplayer_v1",
+                        "wowza_flowplayer_v2"
+                    ],
+                    "recording": "boolean",
+                    "reference_id": "string",
+                    "save_asset": "boolean",
+                    "security": "object",
+                    "source_connection_information": "object",
+                    "state": [
+                        "starting",
+                        "stopping",
+                        "started",
+                        "stopped",
+                        "resetting"
+                    ],
+                    "stream_source_id": "string",
+                    "stream_targets": "array",
+                    "target_delivery_protocol": [
+                        "hls-https"
+                    ],
+                    "transcoder_type": [
+                        "transcoded",
+                        "passthrough"
+                    ],
+                    "updated_at": "string",
+                    "use_stream_source": "boolean",
+                    "video_poster_image_url": "string",
+                    "vod_stream": "boolean",
+                    "watermark": "boolean",
+                    "watermark_height": "integer",
+                    "watermark_image_url": "string",
+                    "watermark_opacity": "integer",
+                    "watermark_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "watermark_width": "integer",
+                    "width": "integer"
+                }
+            }
+        },
+        "GET /live_streams/{id}/state": {
+            "request": [],
+            "response": {
+                "live_stream": {
+                    "ip_address": "string",
+                    "state": [
+                        "started",
+                        "stopped",
+                        "starting",
+                        "stopping",
+                        "resetting"
+                    ]
+                }
+            }
+        },
+        "GET /live_streams/{id}/thumbnail_url": {
+            "request": [],
+            "response": {
+                "live_stream": {
+                    "thumbnail_url": "string"
+                }
+            }
+        },
+        "GET /playback_tokens/keys": {
+            "request": [],
+            "response": {
+                "playback_token_keys[]": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "organization_id": "string"
+                },
+                "pagination": {
+                    "page": "integer",
+                    "page_first_index": "integer",
+                    "page_last_index": "integer",
+                    "payload_version": "integer",
+                    "per_page": "integer",
+                    "total_pages": "integer",
+                    "total_records": "integer"
+                }
+            }
+        },
+        "GET /players": {
+            "request": [],
+            "response": {
+                "players[]": {
+                    "created_at": "string",
+                    "id": "string",
+                    "transcoder_id": "string",
+                    "type": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /players/{id}": {
+            "request": [],
+            "response": {
+                "player": {
+                    "countdown": "boolean",
+                    "countdown_at": "string",
+                    "created_at": "string",
+                    "customizations": "object",
+                    "embed_code": "string",
+                    "hls_playback_url": "string",
+                    "hosted_page": "object",
+                    "id": "string",
+                    "logo_image_url": "string",
+                    "logo_position": "string",
+                    "plugins": "object",
+                    "responsive": "boolean",
+                    "transcoder_id": "string",
+                    "type": "string",
+                    "updated_at": "string",
+                    "video_poster_image_url": "string",
+                    "width": "integer"
+                }
+            }
+        },
+        "GET /players/{id}/state": {
+            "request": [],
+            "response": {
+                "player": {
+                    "state": [
+                        "requested",
+                        "activated"
+                    ]
+                }
+            }
+        },
+        "GET /players/{player_id}/urls": {
+            "request": [],
+            "response": {
+                "urls[]": {
+                    "bitrate": "integer",
+                    "created_at": "string",
+                    "height": "integer",
+                    "id": "string",
+                    "label": "string",
+                    "player_id": "string",
+                    "updated_at": "string",
+                    "url": "string",
+                    "width": "integer"
+                }
+            }
+        },
+        "GET /players/{player_id}/urls/{id}": {
+            "request": [],
+            "response": {
+                "url": {
+                    "bitrate": "integer",
+                    "created_at": "string",
+                    "height": "integer",
+                    "id": "string",
+                    "label": "string",
+                    "player_id": "string",
+                    "updated_at": "string",
+                    "url": "string",
+                    "width": "integer"
+                }
+            }
+        },
+        "GET /real_time": {
+            "request": [],
+            "response": {
+                "real_time_streams[]": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "state": [
+                        "active",
+                        "archived",
+                        "disabled",
+                        "stopped"
+                    ],
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /real_time/{id}": {
+            "request": [],
+            "response": {
+                "real_time_stream": {
+                    "created_at": "string",
+                    "description": "string",
+                    "disable_vod_encoder": "boolean",
+                    "embed_code": "string",
+                    "enable_player_and_hosted_page": "boolean",
+                    "enable_secure_viewer": "boolean",
+                    "expires_on": "string",
+                    "flowplayer": "boolean",
+                    "hosted_page": "object",
+                    "id": "string",
+                    "logo_image_url": "string",
+                    "logo_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "name": "string",
+                    "player": "object",
+                    "player_id": "string",
+                    "player_type": [
+                        "wowza_flowplayer_v1",
+                        "wowza_flowplayer_v2"
+                    ],
+                    "recording": "boolean",
+                    "reference_id": "string",
+                    "region": [
+                        "phoenix",
+                        "amsterdam",
+                        "singapore",
+                        "bangalore",
+                        "auto"
+                    ],
+                    "rtmp_url": "string",
+                    "state": [
+                        "started",
+                        "stopped",
+                        "disabled"
+                    ],
+                    "stream_name": "string",
+                    "subscribe_token": "string",
+                    "token": "string",
+                    "updated_at": "string",
+                    "video_poster_image_url": "string",
+                    "width": "integer"
+                }
+            }
+        },
+        "GET /real_time/{id}/state": {
+            "request": [],
+            "response": {
+                "real_time": {
+                    "state": [
+                        "started",
+                        "stopped",
+                        "disabled"
+                    ]
+                }
+            }
+        },
+        "GET /recordings": {
+            "request": [],
+            "response": {
+                "recordings[]": {
+                    "asset_id": "string",
+                    "created_at": "string",
+                    "file_name": "string",
+                    "id": "string",
+                    "real_time_stream_id": "string",
+                    "reason": "string",
+                    "state": [
+                        "uploading",
+                        "converting",
+                        "removing",
+                        "completed",
+                        "failed"
+                    ],
+                    "transcoder_id": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /recordings/{id}": {
+            "request": [],
+            "response": {
+                "recording": {
+                    "asset_id": "string",
+                    "created_at": "string",
+                    "download_url": "string",
+                    "duration": "integer",
+                    "file_name": "string",
+                    "file_size": "integer",
+                    "id": "string",
+                    "real_time_stream_id": "string",
+                    "reason": "string",
+                    "starts_at": "string",
+                    "state": [
+                        "uploading",
+                        "converting",
+                        "removing",
+                        "completed",
+                        "failed"
+                    ],
+                    "transcoder_id": "string",
+                    "transcoder_name": "string",
+                    "transcoding_uptime_id": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /recordings/{id}/state": {
+            "request": [],
+            "response": {
+                "recording": {
+                    "state": [
+                        "uploading",
+                        "converting",
+                        "removing",
+                        "completed",
+                        "failed"
+                    ]
+                }
+            }
+        },
+        "GET /schedules": {
+            "request": [],
+            "response": {
+                "schedules[]": {
+                    "action_type": [
+                        "start",
+                        "stop",
+                        "start_stop"
+                    ],
+                    "created_at": "string",
+                    "end_repeat": "string",
+                    "id": "string",
+                    "name": "string",
+                    "recurrence_data": [
+                        "sunday",
+                        "monday",
+                        "tuesday",
+                        "wednesday",
+                        "thursday",
+                        "friday",
+                        "saturday"
+                    ],
+                    "recurrence_type": [
+                        "once",
+                        "recur"
+                    ],
+                    "start_repeat": "string",
+                    "start_transcoder": "string",
+                    "state": [
+                        "enabled",
+                        "disabled",
+                        "expired"
+                    ],
+                    "stop_transcoder": "string",
+                    "time_zone": "string",
+                    "transcoder_id": "string",
+                    "transcoder_name": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /schedules/{id}": {
+            "request": [],
+            "response": {
+                "schedule": {
+                    "action_type": [
+                        "start",
+                        "stop",
+                        "start_stop"
+                    ],
+                    "created_at": "string",
+                    "end_repeat": "string",
+                    "id": "string",
+                    "name": "string",
+                    "recurrence_data": [
+                        "sunday",
+                        "monday",
+                        "tuesday",
+                        "wednesday",
+                        "thursday",
+                        "friday",
+                        "saturday"
+                    ],
+                    "recurrence_type": [
+                        "once",
+                        "recur"
+                    ],
+                    "start_repeat": "string",
+                    "start_transcoder": "string",
+                    "state": [
+                        "enabled",
+                        "disabled",
+                        "expired"
+                    ],
+                    "stop_transcoder": "string",
+                    "time_zone": "string",
+                    "transcoder_id": "string",
+                    "transcoder_name": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /schedules/{id}/state": {
+            "request": [],
+            "response": {
+                "schedule": {
+                    "state": [
+                        "enabled",
+                        "disabled",
+                        "expired"
+                    ]
+                }
+            }
+        },
+        "GET /stream_sources": {
+            "request": [],
+            "response": {
+                "stream_sources[]": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "type": [
+                        "wowza"
+                    ],
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /stream_sources/wowza/{id}": {
+            "request": [],
+            "response": {
+                "stream_source_wowza": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "primary_url": "string",
+                    "state": [
+                        "started",
+                        "stopped",
+                        "error"
+                    ],
+                    "stream_name": "string",
+                    "transcoders": "array",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /stream_targets": {
+            "request": [],
+            "response": {
+                "stream_targets[]": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "state": [
+                        "activated",
+                        "archived"
+                    ],
+                    "type": [
+                        "custom",
+                        "wowza_cdn"
+                    ],
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /stream_targets/custom": {
+            "request": [],
+            "response": {
+                "stream_targets_custom[]": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /stream_targets/custom/{id}": {
+            "request": [],
+            "response": {
+                "stream_target_custom": {
+                    "backup_url": "string",
+                    "created_at": "string",
+                    "delivery_protocols": "array",
+                    "id": "string",
+                    "name": "string",
+                    "password": "string",
+                    "playback_urls": "object",
+                    "primary_url": "string",
+                    "provider": "string",
+                    "stream_name": "string",
+                    "updated_at": "string",
+                    "username": "string"
+                }
+            }
+        },
+        "GET /stream_targets/wowza_cdn": {
+            "request": [],
+            "response": {
+                "stream_targets_wowza_cdn[]": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /stream_targets/wowza_cdn/{id}": {
+            "request": [],
+            "response": {
+                "stream_target_wowza_cdn": {
+                    "created_at": "string",
+                    "custom_origin_region": "string",
+                    "custom_origin_url": "string",
+                    "delivery_protocols": "array",
+                    "force_ssl_playback": "boolean",
+                    "geoblock_by_location": [
+                        "allow",
+                        "deny",
+                        "disabled"
+                    ],
+                    "geoblock_country_codes": "string",
+                    "geoblock_enabled": "boolean",
+                    "geoblock_ip_addresses": "string",
+                    "geoblock_ip_override": [
+                        "allow",
+                        "deny",
+                        "disabled"
+                    ],
+                    "id": "string",
+                    "name": "string",
+                    "playback_urls": "object",
+                    "referer_allow_empty": "boolean",
+                    "referer_domains": "string",
+                    "referer_enabled": "boolean",
+                    "referer_policy": [
+                        "allow",
+                        "deny"
+                    ],
+                    "state": [
+                        "activated",
+                        "archived"
+                    ],
+                    "stream_name": "string",
+                    "token_auth_enabled": "boolean",
+                    "token_auth_playlist_only": "boolean",
+                    "token_auth_shared_secret": "string",
+                    "updated_at": "string",
+                    "url_suffix": "string"
+                }
+            }
+        },
+        "GET /stream_targets/{id}": {
+            "request": [],
+            "response": {
+                "stream_target_custom": {
+                    "backup_url": "string",
+                    "created_at": "string",
+                    "delivery_protocols": "array",
+                    "id": "string",
+                    "name": "string",
+                    "password": "string",
+                    "playback_urls": "object",
+                    "primary_url": "string",
+                    "provider": "string",
+                    "stream_name": "string",
+                    "updated_at": "string",
+                    "username": "string"
+                },
+                "stream_target_wowza_cdn": {
+                    "created_at": "string",
+                    "custom_origin_region": "string",
+                    "custom_origin_url": "string",
+                    "delivery_protocols": "array",
+                    "force_ssl_playback": "boolean",
+                    "geoblock_by_location": [
+                        "allow",
+                        "deny",
+                        "disabled"
+                    ],
+                    "geoblock_country_codes": "string",
+                    "geoblock_enabled": "boolean",
+                    "geoblock_ip_addresses": "string",
+                    "geoblock_ip_override": [
+                        "allow",
+                        "deny",
+                        "disabled"
+                    ],
+                    "id": "string",
+                    "name": "string",
+                    "playback_urls": "object",
+                    "referer_allow_empty": "boolean",
+                    "referer_domains": "string",
+                    "referer_enabled": "boolean",
+                    "referer_policy": [
+                        "allow",
+                        "deny"
+                    ],
+                    "state": [
+                        "activated",
+                        "archived"
+                    ],
+                    "stream_name": "string",
+                    "token_auth_enabled": "boolean",
+                    "token_auth_playlist_only": "boolean",
+                    "token_auth_shared_secret": "string",
+                    "updated_at": "string",
+                    "url_suffix": "string"
+                },
+                "stream_target_facebook": {
+                    "created_at": "string",
+                    "delivery_protocols": "array",
+                    "facebook_privacy": [
+                        "self",
+                        "all_friends",
+                        "friends_of_friends",
+                        "everyone"
+                    ],
+                    "facebook_resource_id": "integer",
+                    "facebook_resource_type": "string",
+                    "facebook_save_vod": "boolean",
+                    "facebook_token": "string",
+                    "id": "string",
+                    "name": "string",
+                    "title": "string",
+                    "type": [
+                        "FacebookStreamTarget"
+                    ],
+                    "updated_at": "string"
+                },
+                "stream_target_linkedin": {
+                    "access_token": "string",
+                    "created_at": "string",
+                    "description": "string",
+                    "id": "string",
+                    "member_description": "string",
+                    "member_type": [
+                        "person",
+                        "organization"
+                    ],
+                    "name": "string",
+                    "region": [
+                        "WEST_US",
+                        "EAST_US_NORTH",
+                        "EAST_US_SOUTH",
+                        "CENTRAL_US",
+                        "SOUTH_CENTRAL_US",
+                        "SOUTH_AMERICA",
+                        "SOUTHEAST_ASIA",
+                        "CENTRAL_INDIA",
+                        "NORTH_EUROPE",
+                        "WEST_EUROPE"
+                    ],
+                    "title": "string",
+                    "updated_at": "string",
+                    "urn": "string"
+                }
+            }
+        },
+        "GET /stream_targets/{stream_target_id}/properties": {
+            "request": [],
+            "response": {
+                "properties[]": {
+                    "key": [
+                        "acao",
+                        "chunkSize",
+                        "convertAMFData",
+                        "sendSSL",
+                        "playSSL",
+                        "playlistSeconds",
+                        "redundantChunklists",
+                        "relativePlaylists",
+                        "authType",
+                        "digestUsername",
+                        "digestPassword"
+                    ],
+                    "section": [
+                        "hls",
+                        "playlist",
+                        "akamai_msl5"
+                    ],
+                    "value": "string"
+                }
+            }
+        },
+        "GET /stream_targets/{stream_target_id}/properties/{id}": {
+            "request": [],
+            "response": {
+                "property": {
+                    "key": [
+                        "acao",
+                        "chunkSize",
+                        "convertAMFData",
+                        "sendSSL",
+                        "playSSL",
+                        "playlistSeconds",
+                        "redundantChunklists",
+                        "relativePlaylists",
+                        "authType",
+                        "digestUsername",
+                        "digestPassword"
+                    ],
+                    "section": [
+                        "hls",
+                        "playlist",
+                        "akamai_msl5"
+                    ],
+                    "value": "string"
+                }
+            }
+        },
+        "GET /transcoders": {
+            "request": [],
+            "response": {
+                "transcoders[]": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "state": [
+                        "starting",
+                        "stopping",
+                        "started",
+                        "stopped",
+                        "resetting"
+                    ],
+                    "updated_at": "string",
+                    "workflow": [
+                        "live_stream",
+                        "transcoder"
+                    ]
+                }
+            }
+        },
+        "GET /transcoders/{id}": {
+            "request": [],
+            "response": {
+                "transcoder": {
+                    "application_name": "string",
+                    "asset_id": "string",
+                    "billing_mode": [
+                        "pay_as_you_go",
+                        "twentyfour_seven"
+                    ],
+                    "broadcast_location": [
+                        "asia_pacific_australia",
+                        "asia_pacific_india",
+                        "asia_pacific_japan",
+                        "asia_pacific_singapore",
+                        "asia_pacific_s_korea",
+                        "asia_pacific_taiwan",
+                        "eu_belgium",
+                        "eu_germany",
+                        "eu_ireland",
+                        "south_america_brazil",
+                        "us_central_iowa",
+                        "us_east_s_carolina",
+                        "us_east_virginia",
+                        "us_west_california",
+                        "us_west_oregon"
+                    ],
+                    "buffer_size": "integer",
+                    "closed_caption_type": [
+                        "none",
+                        "passthrough",
+                        "cea_608_on_text",
+                        "cea_708_on_text",
+                        "cea_608_708_on_text",
+                        "on_text_608",
+                        "on_text_708",
+                        "on_text_608_708",
+                        "cea",
+                        "on_text",
+                        "both"
+                    ],
+                    "created_at": "string",
+                    "delivery_method": [
+                        "pull",
+                        "cdn",
+                        "push"
+                    ],
+                    "delivery_protocols": "array",
+                    "description": "string",
+                    "direct_playback_urls": "object",
+                    "disable_authentication": "boolean",
+                    "domain_name": "string",
+                    "id": "string",
+                    "idle_timeout": "integer",
+                    "low_latency": "boolean",
+                    "name": "string",
+                    "outputs": "array",
+                    "password": "string",
+                    "play_maximum_connections": "integer",
+                    "playback_stream_name": "string",
+                    "protocol": [
+                        "file",
+                        "rtmp",
+                        "rtsp",
+                        "srt",
+                        "udp",
+                        "webrtc"
+                    ],
+                    "reference_id": "string",
+                    "source_port": "integer",
+                    "source_url": "string",
+                    "stream_extension": "string",
+                    "stream_name": "string",
+                    "stream_source_id": "string",
+                    "suppress_stream_target_start": "boolean",
+                    "transcoder_type": [
+                        "transcoded",
+                        "passthrough"
+                    ],
+                    "updated_at": "string",
+                    "username": "string",
+                    "watermark": "boolean",
+                    "watermark_height": "integer",
+                    "watermark_image_url": "string",
+                    "watermark_opacity": "integer",
+                    "watermark_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "watermark_width": "integer"
+                }
+            }
+        },
+        "GET /transcoders/{id}/recordings": {
+            "request": [],
+            "response": {
+                "recordings[]": {
+                    "asset_id": "string",
+                    "created_at": "string",
+                    "file_name": "string",
+                    "id": "string",
+                    "real_time_stream_id": "string",
+                    "reason": "string",
+                    "state": [
+                        "uploading",
+                        "converting",
+                        "removing",
+                        "completed",
+                        "failed"
+                    ],
+                    "transcoder_id": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /transcoders/{id}/schedules": {
+            "request": [],
+            "response": {
+                "schedules[]": {
+                    "action_type": [
+                        "start",
+                        "stop",
+                        "start_stop"
+                    ],
+                    "created_at": "string",
+                    "end_repeat": "string",
+                    "id": "string",
+                    "name": "string",
+                    "recurrence_data": [
+                        "sunday",
+                        "monday",
+                        "tuesday",
+                        "wednesday",
+                        "thursday",
+                        "friday",
+                        "saturday"
+                    ],
+                    "recurrence_type": [
+                        "once",
+                        "recur"
+                    ],
+                    "start_repeat": "string",
+                    "start_transcoder": "string",
+                    "state": [
+                        "enabled",
+                        "disabled",
+                        "expired"
+                    ],
+                    "stop_transcoder": "string",
+                    "time_zone": "string",
+                    "transcoder_id": "string",
+                    "transcoder_name": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /transcoders/{id}/state": {
+            "request": [],
+            "response": {
+                "transcoder": {
+                    "ip_address": "string",
+                    "state": [
+                        "starting",
+                        "stopping",
+                        "started",
+                        "stopped",
+                        "resetting"
+                    ],
+                    "uptime_id": "string"
+                }
+            }
+        },
+        "GET /transcoders/{id}/thumbnail_url": {
+            "request": [],
+            "response": {
+                "transcoder": {
+                    "thumbnail_url": "string"
+                }
+            }
+        },
+        "GET /transcoders/{id}/vod_streams": {
+            "request": [],
+            "response": {
+                "vod_streams[]": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "playback_enabled": "boolean",
+                    "reason": "string",
+                    "state": [
+                        "processing",
+                        "completed",
+                        "failed"
+                    ],
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /transcoders/{transcoder_id}/outputs": {
+            "request": [],
+            "response": {
+                "outputs[]": {
+                    "aspect_ratio_height": "integer",
+                    "aspect_ratio_width": "integer",
+                    "audio_codec": [
+                        "aac",
+                        "opus",
+                        "passthrough",
+                        "disabled"
+                    ],
+                    "bitrate_audio": "integer",
+                    "bitrate_video": "integer",
+                    "created_at": "string",
+                    "delete_restrictions": "array",
+                    "framerate_reduction": [
+                        "0",
+                        "1/2",
+                        "1/4",
+                        "1/25",
+                        "1/30",
+                        "1/50",
+                        "1/60"
+                    ],
+                    "h264_profile": [
+                        "main",
+                        "baseline",
+                        "high"
+                    ],
+                    "id": "string",
+                    "keyframes": [
+                        "follow_source",
+                        "25",
+                        "30",
+                        "50",
+                        "60",
+                        "100",
+                        "120"
+                    ],
+                    "name": "string",
+                    "output_stream_targets": "array",
+                    "target_state": [
+                        "enabled",
+                        "disabled"
+                    ],
+                    "transcoder_id": "string",
+                    "type": [
+                        "WebRtcOutput",
+                        "Output"
+                    ],
+                    "updated_at": "string",
+                    "video_codec": [
+                        "h264",
+                        "passthrough",
+                        "disabled"
+                    ]
+                }
+            }
+        },
+        "GET /transcoders/{transcoder_id}/outputs/{id}": {
+            "request": [],
+            "response": {
+                "output": {
+                    "aspect_ratio_height": "integer",
+                    "aspect_ratio_width": "integer",
+                    "audio_codec": [
+                        "aac",
+                        "opus",
+                        "passthrough",
+                        "disabled"
+                    ],
+                    "bitrate_audio": "integer",
+                    "bitrate_video": "integer",
+                    "created_at": "string",
+                    "delete_restrictions": "array",
+                    "framerate_reduction": [
+                        "0",
+                        "1/2",
+                        "1/4",
+                        "1/25",
+                        "1/30",
+                        "1/50",
+                        "1/60"
+                    ],
+                    "h264_profile": [
+                        "main",
+                        "baseline",
+                        "high"
+                    ],
+                    "id": "string",
+                    "keyframes": [
+                        "follow_source",
+                        "25",
+                        "30",
+                        "50",
+                        "60",
+                        "100",
+                        "120"
+                    ],
+                    "name": "string",
+                    "output_stream_targets": "array",
+                    "target_state": [
+                        "enabled",
+                        "disabled"
+                    ],
+                    "transcoder_id": "string",
+                    "type": [
+                        "WebRtcOutput",
+                        "Output"
+                    ],
+                    "updated_at": "string",
+                    "video_codec": [
+                        "h264",
+                        "passthrough",
+                        "disabled"
+                    ]
+                }
+            }
+        },
+        "GET /transcoders/{transcoder_id}/outputs/{output_id}/output_stream_targets": {
+            "request": [],
+            "response": {
+                "output_stream_targets[]": {
+                    "created_at": "string",
+                    "id": "string",
+                    "stream_target": "object",
+                    "stream_target_id": "string",
+                    "target_state": [
+                        "enabled",
+                        "disabled"
+                    ],
+                    "updated_at": "string",
+                    "use_stream_target_backup_url": "boolean"
+                }
+            }
+        },
+        "GET /transcoders/{transcoder_id}/outputs/{output_id}/output_stream_targets/{stream_target_id}": {
+            "request": [],
+            "response": {
+                "output_stream_target": {
+                    "created_at": "string",
+                    "id": "string",
+                    "stream_target": "object",
+                    "stream_target_id": "string",
+                    "target_state": [
+                        "enabled",
+                        "disabled"
+                    ],
+                    "updated_at": "string",
+                    "use_stream_target_backup_url": "boolean"
+                }
+            }
+        },
+        "GET /transcoders/{transcoder_id}/properties": {
+            "request": [],
+            "response": {
+                "properties[]": {
+                    "key": "string",
+                    "section": [
+                        "asset_management",
+                        "cupertino",
+                        "ezdrm",
+                        "file",
+                        "output",
+                        "recording",
+                        "rtmp",
+                        "rtsp",
+                        "srt",
+                        "vod_stream"
+                    ],
+                    "value": "string"
+                }
+            }
+        },
+        "GET /transcoders/{transcoder_id}/properties/{id}": {
+            "request": [],
+            "response": {
+                "property": {
+                    "key": "string",
+                    "section": [
+                        "asset_management",
+                        "cupertino",
+                        "ezdrm",
+                        "file",
+                        "output",
+                        "recording",
+                        "rtmp",
+                        "rtsp",
+                        "srt",
+                        "vod_stream"
+                    ],
+                    "value": "string"
+                }
+            }
+        },
+        "GET /transcoders/{transcoder_id}/uptimes": {
+            "request": [],
+            "response": {
+                "uptimes[]": {
+                    "billed": "boolean",
+                    "created_at": "string",
+                    "ended_at": "string",
+                    "id": "string",
+                    "running": "boolean",
+                    "started_at": "string",
+                    "transcoder_id": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /transcoders/{transcoder_id}/uptimes/{id}": {
+            "request": [],
+            "response": {
+                "uptime": {
+                    "billed": "boolean",
+                    "created_at": "string",
+                    "ended_at": "string",
+                    "id": "string",
+                    "running": "boolean",
+                    "started_at": "string",
+                    "transcoder_id": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /usage/account": {
+            "request": [],
+            "response": {
+                "account": {
+                    "egress_bytes": "integer",
+                    "egress_seconds": "integer",
+                    "egress_seconds_additional_targets": "integer",
+                    "id": "string",
+                    "trend": "object",
+                    "viewing_bytes": "integer",
+                    "viewing_seconds": "integer"
+                },
+                "limits": {
+                    "from": "string",
+                    "resources": "object",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/real_time_streams": {
+            "request": [],
+            "response": {
+                "real_time_streams": {
+                    "bytes_in": "integer",
+                    "bytes_out": "integer",
+                    "id": "string",
+                    "name": "string"
+                },
+                "pagination": {
+                    "next_page_key": "string",
+                    "payload_version": "integer",
+                    "per_page": "integer",
+                    "total_pages": "integer",
+                    "total_records": "integer"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/real_time_streams/summary": {
+            "request": [],
+            "response": {
+                "summary": {
+                    "bytes_in": "integer",
+                    "bytes_out": "integer"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/real_time_streams/{id}": {
+            "request": [],
+            "response": {
+                "real_time_stream": {
+                    "bytes_in": "integer",
+                    "bytes_out": "integer",
+                    "id": "string",
+                    "name": "string"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/storage/current": {
+            "request": [],
+            "response": {
+                "recording_bytes": "integer",
+                "vod_stream_bytes": "integer"
+            }
+        },
+        "GET /usage/storage/peak": {
+            "request": [],
+            "response": {
+                "bytes": "integer",
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/stream_targets": {
+            "request": [],
+            "response": {
+                "stream_targets": {
+                    "archived": "boolean",
+                    "id": "string",
+                    "name": "string",
+                    "type": [
+                        "fastly"
+                    ],
+                    "viewing_bytes": "integer",
+                    "viewing_seconds": "integer"
+                },
+                "pagination": {
+                    "next_page_key": "string",
+                    "payload_version": "integer",
+                    "per_page": "integer",
+                    "total_pages": "integer",
+                    "total_records": "integer"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/stream_targets/summary": {
+            "request": [],
+            "response": {
+                "summary": {
+                    "viewing_bytes": "integer",
+                    "viewing_seconds": "integer",
+                    "zones": "object"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/stream_targets/{id}": {
+            "request": [],
+            "response": {
+                "stream_target": {
+                    "archived": "boolean",
+                    "id": "string",
+                    "name": "string",
+                    "trend": "object",
+                    "type": [
+                        "fastly"
+                    ],
+                    "viewing_bytes": "integer",
+                    "viewing_seconds": "integer",
+                    "zones": "object"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/transcoders": {
+            "request": [],
+            "response": {
+                "transcoders": {
+                    "archived": "boolean",
+                    "billing_mode": [
+                        "pay_as_you_go",
+                        "twentyfour_seven"
+                    ],
+                    "egress_bytes": "integer",
+                    "egress_seconds": "integer",
+                    "egress_seconds_additional_targets": "integer",
+                    "id": "integer",
+                    "name": "string",
+                    "transcoder_type": [
+                        "transcoded",
+                        "passthrough"
+                    ]
+                },
+                "pagination": {
+                    "page": "integer",
+                    "page_first_index": "integer",
+                    "page_last_index": "integer",
+                    "payload_version": "integer",
+                    "per_page": "integer",
+                    "total_pages": "integer",
+                    "total_records": "integer"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/transcoders/summary": {
+            "request": [],
+            "response": {
+                "summary": {
+                    "configurations": "object",
+                    "egress_bytes": "integer",
+                    "egress_seconds": "integer"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/transcoders/{id}": {
+            "request": [],
+            "response": {
+                "transcoders": {
+                    "archived": "boolean",
+                    "billing_mode": [
+                        "pay_as_you_go",
+                        "twentyfour_seven"
+                    ],
+                    "egress_bytes": "integer",
+                    "egress_seconds": "integer",
+                    "egress_seconds_additional_targets": "integer",
+                    "id": "integer",
+                    "name": "string",
+                    "transcoder_type": [
+                        "transcoded",
+                        "passthrough"
+                    ],
+                    "trend": "object",
+                    "viewing_bytes": "integer",
+                    "viewing_seconds": "integer"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/vod_streams": {
+            "request": [],
+            "response": {
+                "vod_streams": {
+                    "archived": "boolean",
+                    "id": "string",
+                    "name": "string",
+                    "type": [
+                        "fastly"
+                    ],
+                    "viewing_bytes": "integer",
+                    "viewing_seconds": "integer"
+                },
+                "pagination": {
+                    "next_page_key": "string",
+                    "payload_version": "integer",
+                    "per_page": "integer",
+                    "total_pages": "integer",
+                    "total_records": "integer"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/vod_streams/summary": {
+            "request": [],
+            "response": {
+                "summary": {
+                    "egress_bytes": "integer",
+                    "egress_seconds": "integer",
+                    "viewing_bytes": "integer",
+                    "viewing_seconds": "integer"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /usage/vod_streams/{id}": {
+            "request": [],
+            "response": {
+                "vod_stream": {
+                    "archived": "boolean",
+                    "egress_bytes": "integer",
+                    "egress_seconds": "integer",
+                    "id": "string",
+                    "name": "string",
+                    "trend": "object",
+                    "type": [
+                        "fastly"
+                    ],
+                    "viewing_bytes": "integer",
+                    "viewing_seconds": "integer"
+                },
+                "limits": {
+                    "from": "string",
+                    "to": "string"
+                }
+            }
+        },
+        "GET /videos": {
+            "request": [],
+            "response": {
+                "videos[]": {
+                    "ad_keywords": "string",
+                    "category_id": "string",
+                    "created_at": "string",
+                    "description": "string",
+                    "duration_in_ms": "integer",
+                    "id": "string",
+                    "name": "string",
+                    "no_ads": "boolean",
+                    "playback_token_behavior": "string",
+                    "published": "boolean",
+                    "published_at": "string",
+                    "state": "string",
+                    "tags": "array",
+                    "unpublish": "boolean",
+                    "unpublished_at": "string",
+                    "updated_at": "string"
+                },
+                "pagination": {
+                    "page": "integer",
+                    "page_first_index": "integer",
+                    "page_last_index": "integer",
+                    "payload_version": "number",
+                    "per_page": "integer",
+                    "total_pages": "integer",
+                    "total_records": "integer"
+                }
+            }
+        },
+        "GET /videos/{id}": {
+            "request": [],
+            "response": {
+                "video": {
+                    "ad_insertion_points": "array",
+                    "ad_keywords": "string",
+                    "animated_previews": "array",
+                    "audio_only": "boolean",
+                    "category_id": "string",
+                    "created_at": "string",
+                    "deactivated": "boolean",
+                    "description": "string",
+                    "drm": "object",
+                    "duration_in_ms": "integer",
+                    "encoding_progress": "number",
+                    "encodings": "array",
+                    "error_message": "string",
+                    "id": "string",
+                    "images": "array",
+                    "multiple_audio_tracks": "boolean",
+                    "name": "string",
+                    "no_ads": "boolean",
+                    "origin": "object",
+                    "playback_token_behavior": "string",
+                    "published": "boolean",
+                    "published_at": "string",
+                    "shallow_copy": "boolean",
+                    "shallow_copy_source_id": "string",
+                    "state": "string",
+                    "tags": "array",
+                    "thumbnails": "object",
+                    "unpublish": "boolean",
+                    "unpublished_at": "string",
+                    "updated_at": "string",
+                    "upload_progress": "number",
+                    "version": "integer"
+                }
+            }
+        },
+        "GET /vod_streams": {
+            "request": [],
+            "response": {
+                "vod_streams[]": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "playback_enabled": "boolean",
+                    "reason": "string",
+                    "state": [
+                        "processing",
+                        "completed",
+                        "failed"
+                    ],
+                    "updated_at": "string"
+                }
+            }
+        },
+        "GET /vod_streams/{id}": {
+            "request": [],
+            "response": {
+                "vod_stream": {
+                    "asset_id": "string",
+                    "created_at": "string",
+                    "duration": "integer",
+                    "end_segment": "integer",
+                    "id": "string",
+                    "name": "string",
+                    "percent_complete": "integer",
+                    "playback_enabled": "boolean",
+                    "playback_url": "string",
+                    "reason": "string",
+                    "size": "integer",
+                    "source": "string",
+                    "start_segment": "integer",
+                    "started_at": "string",
+                    "state": [
+                        "processing",
+                        "completed",
+                        "failed"
+                    ],
+                    "stream_target_id": "integer",
+                    "type": "string",
+                    "updated_at": "string",
+                    "uptime_id": "string"
+                }
+            }
+        },
+        "PATCH /assets/{id}": {
+            "request": {
+                "asset": {
+                    "description": "string",
+                    "hosted_page": "object",
+                    "name": "string",
+                    "published": "boolean",
+                    "tags": "array"
+                }
+            },
+            "response": {
+                "asset": {
+                    "available_renditions": "array",
+                    "average_view_time": "integer",
+                    "created_at": "string",
+                    "description": "string",
+                    "download_url": "string",
+                    "duration": "integer",
+                    "file_name": "string",
+                    "file_size": "integer",
+                    "hosted_page": "object",
+                    "id": "string",
+                    "name": "string",
+                    "playback_url": "string",
+                    "player_embed_code": "string",
+                    "processing_percentage": "integer",
+                    "published": "boolean",
+                    "recording_id": "string",
+                    "state": [
+                        "uploading",
+                        "processing",
+                        "completed",
+                        "failed"
+                    ],
+                    "tags": "array",
+                    "thumbnail_url": "string",
+                    "total_storage_size": "integer",
+                    "total_viewing_time": "integer",
+                    "unique_viewers": "integer",
+                    "updated_at": "string",
+                    "vod_stream_id": "string"
+                }
+            }
+        },
+        "PATCH /assets/{id}/upload_completed": {
+            "request": {
+                "asset": {
+                    "duration": "integer"
+                }
+            },
+            "response": {
+                "asset": {
+                    "average_view_time": "integer",
+                    "created_at": "string",
+                    "download_url": "string",
+                    "duration": "integer",
+                    "file_name": "string",
+                    "file_size": "integer",
+                    "id": "string",
+                    "name": "string",
+                    "processing_percentage": "integer",
+                    "recording_id": "string",
+                    "state": [
+                        "uploading",
+                        "processing",
+                        "completed",
+                        "failed"
+                    ],
+                    "tags": "array",
+                    "updated_at": "string",
+                    "vod_stream_id": "string"
+                }
+            }
+        },
+        "PATCH /assets/{id}/upload_failed": {
+            "request": {
+                "asset": {
+                    "reason": "string",
+                    "status": "string"
+                }
+            },
+            "response": {
+                "asset": {
+                    "average_view_time": "integer",
+                    "created_at": "string",
+                    "file_name": "string",
+                    "id": "string",
+                    "name": "string",
+                    "processing_percentage": "integer",
+                    "recording_id": "string",
+                    "state": [
+                        "uploading",
+                        "processing",
+                        "completed",
+                        "failed"
+                    ],
+                    "tags": "array",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "PATCH /categories/{id}": {
+            "request": {
+                "category": {
+                    "description": "string",
+                    "name": "string",
+                    "parent_id": "string"
+                }
+            },
+            "response": {
+                "category": {
+                    "description": "string",
+                    "id": "string",
+                    "name": "string",
+                    "parent_id": "string"
+                }
+            }
+        },
+        "PATCH /live_streams/{id}": {
+            "request": {
+                "live_stream": {
+                    "aspect_ratio_height": "integer",
+                    "aspect_ratio_width": "integer",
+                    "closed_caption_type": [
+                        "none",
+                        "passthrough",
+                        "cea_608_on_text",
+                        "cea_708_on_text",
+                        "cea_608_708_on_text",
+                        "on_text_608",
+                        "on_text_708",
+                        "on_text_608_708",
+                        "cea",
+                        "on_text",
+                        "both"
+                    ],
+                    "countdown": "boolean",
+                    "countdown_at": "string",
+                    "countdown_timezone": "string",
+                    "delivery_method": [
+                        "pull",
+                        "cdn",
+                        "push"
+                    ],
+                    "delivery_protocols": "array",
+                    "description": "string",
+                    "disable_authentication": "boolean",
+                    "encoder": [
+                        "wowza_clearcaster",
+                        "wowza_gocoder",
+                        "wowza_streaming_engine",
+                        "media_ds",
+                        "axis",
+                        "epiphan",
+                        "file",
+                        "hauppauge",
+                        "jvc",
+                        "live_u",
+                        "matrox",
+                        "newtek_tricaster",
+                        "osprey",
+                        "sony",
+                        "telestream_wirecast",
+                        "teradek_cube",
+                        "vmix",
+                        "x_split",
+                        "ipcamera",
+                        "other_rtmp",
+                        "other_rtsp",
+                        "other_webrtc",
+                        "other_udp",
+                        "other_srt"
+                    ],
+                    "hosted_page": "object",
+                    "logo_image": "string",
+                    "logo_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "name": "string",
+                    "password": "string",
+                    "player": "object",
+                    "player_id": "string",
+                    "recording": "boolean",
+                    "reference_id": "string",
+                    "remove_logo_image": "boolean",
+                    "remove_video_poster_image": "boolean",
+                    "save_asset": "boolean",
+                    "security": "object",
+                    "source_url": "string",
+                    "target_delivery_protocol": [
+                        "hls-https"
+                    ],
+                    "use_stream_source": "boolean",
+                    "username": "string",
+                    "video_poster_image": "string",
+                    "vod_stream": "boolean",
+                    "watermark": "boolean",
+                    "watermark_height": "integer",
+                    "watermark_image": "string",
+                    "watermark_opacity": "integer",
+                    "watermark_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "watermark_width": "integer",
+                    "width": "integer"
+                }
+            },
+            "response": {
+                "live_stream": {
+                    "aspect_ratio_height": "integer",
+                    "aspect_ratio_width": "integer",
+                    "asset_id": "string",
+                    "billing_mode": [
+                        "pay_as_you_go",
+                        "twentyfour_seven"
+                    ],
+                    "broadcast_location": [
+                        "asia_pacific_australia",
+                        "asia_pacific_india",
+                        "asia_pacific_japan",
+                        "asia_pacific_singapore",
+                        "asia_pacific_s_korea",
+                        "asia_pacific_taiwan",
+                        "eu_belgium",
+                        "eu_germany",
+                        "eu_ireland",
+                        "south_america_brazil",
+                        "us_central_iowa",
+                        "us_east_s_carolina",
+                        "us_east_virginia",
+                        "us_west_california",
+                        "us_west_oregon"
+                    ],
+                    "closed_caption_type": [
+                        "none",
+                        "passthrough",
+                        "cea_608_on_text",
+                        "cea_708_on_text",
+                        "cea_608_708_on_text",
+                        "on_text_608",
+                        "on_text_708",
+                        "on_text_608_708",
+                        "cea",
+                        "on_text",
+                        "both"
+                    ],
+                    "connection_code": "string",
+                    "connection_code_expires_at": "string",
+                    "countdown": "boolean",
+                    "countdown_at": "string",
+                    "countdown_timezone": "string",
+                    "created_at": "string",
+                    "delivery_method": [
+                        "pull",
+                        "cdn",
+                        "push"
+                    ],
+                    "delivery_protocols": "array",
+                    "description": "string",
+                    "direct_playback_urls": "object",
+                    "embed_code": "string",
+                    "encoder": [
+                        "wowza_clearcaster",
+                        "wowza_gocoder",
+                        "wowza_streaming_engine",
+                        "media_ds",
+                        "axis",
+                        "epiphan",
+                        "file",
+                        "hauppauge",
+                        "jvc",
+                        "live_u",
+                        "matrox",
+                        "newtek_tricaster",
+                        "osprey",
+                        "sony",
+                        "telestream_wirecast",
+                        "teradek_cube",
+                        "vmix",
+                        "x_split",
+                        "ipcamera",
+                        "other_rtmp",
+                        "other_rtsp",
+                        "other_webrtc",
+                        "other_udp",
+                        "other_srt"
+                    ],
+                    "flowplayer": "boolean",
+                    "hls_playback_url": "string",
+                    "hosted_page": "object",
+                    "id": "string",
+                    "logo_image_url": "string",
+                    "logo_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "low_latency": "boolean",
+                    "name": "string",
+                    "playback_stream_name": "string",
+                    "player": "object",
+                    "player_id": "string",
+                    "player_type": [
+                        "wowza_flowplayer_v1",
+                        "wowza_flowplayer_v2"
+                    ],
+                    "recording": "boolean",
+                    "reference_id": "string",
+                    "save_asset": "boolean",
+                    "security": "object",
+                    "source_connection_information": "object",
+                    "state": [
+                        "starting",
+                        "stopping",
+                        "started",
+                        "stopped",
+                        "resetting"
+                    ],
+                    "stream_source_id": "string",
+                    "stream_targets": "array",
+                    "target_delivery_protocol": [
+                        "hls-https"
+                    ],
+                    "transcoder_type": [
+                        "transcoded",
+                        "passthrough"
+                    ],
+                    "updated_at": "string",
+                    "use_stream_source": "boolean",
+                    "video_poster_image_url": "string",
+                    "vod_stream": "boolean",
+                    "watermark": "boolean",
+                    "watermark_height": "integer",
+                    "watermark_image_url": "string",
+                    "watermark_opacity": "integer",
+                    "watermark_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "watermark_width": "integer",
+                    "width": "integer"
+                }
+            }
+        },
+        "PATCH /players/{id}": {
+            "request": {
+                "player": {
+                    "countdown": "boolean",
+                    "countdown_at": "string",
+                    "customizations": "object",
+                    "hosted_page": "object",
+                    "logo_image": "string",
+                    "logo_position": "string",
+                    "plugins": "object",
+                    "remove_logo_image": "boolean",
+                    "remove_video_poster_image": "boolean",
+                    "responsive": "boolean",
+                    "type": "string",
+                    "video_poster_image": "string",
+                    "width": "integer"
+                }
+            },
+            "response": {
+                "player": {
+                    "countdown": "boolean",
+                    "countdown_at": "string",
+                    "created_at": "string",
+                    "customizations": "object",
+                    "embed_code": "string",
+                    "hls_playback_url": "string",
+                    "hosted_page": "object",
+                    "id": "string",
+                    "logo_image_url": "string",
+                    "logo_position": "string",
+                    "plugins": "object",
+                    "responsive": "boolean",
+                    "transcoder_id": "string",
+                    "type": "string",
+                    "updated_at": "string",
+                    "video_poster_image_url": "string",
+                    "width": "integer"
+                }
+            }
+        },
+        "PATCH /players/{player_id}/urls/{id}": {
+            "request": {
+                "url": {
+                    "bitrate": "integer",
+                    "height": "integer",
+                    "label": "string",
+                    "url": "string",
+                    "width": "integer"
+                }
+            },
+            "response": {
+                "url": {
+                    "bitrate": "integer",
+                    "created_at": "string",
+                    "height": "integer",
+                    "id": "string",
+                    "label": "string",
+                    "player_id": "string",
+                    "updated_at": "string",
+                    "url": "string",
+                    "width": "integer"
+                }
+            }
+        },
+        "PATCH /real_time/{id}": {
+            "request": {
+                "real_time_stream": {
+                    "description": "string",
+                    "enable_secure_viewer": "boolean",
+                    "expires_on": "string",
+                    "hosted_page": "object",
+                    "logo_image": "string",
+                    "logo_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "name": "string",
+                    "player": "object",
+                    "player_id": "string",
+                    "reference_id": "string",
+                    "region": [
+                        "phoenix",
+                        "amsterdam",
+                        "singapore",
+                        "bangalore",
+                        "auto"
+                    ],
+                    "remove_logo_image": "boolean",
+                    "remove_video_poster_image": "boolean",
+                    "video_poster_image": "string",
+                    "width": "integer"
+                }
+            },
+            "response": {
+                "real_time_stream": {
+                    "created_at": "string",
+                    "description": "string",
+                    "disable_vod_encoder": "boolean",
+                    "embed_code": "string",
+                    "enable_player_and_hosted_page": "boolean",
+                    "enable_secure_viewer": "boolean",
+                    "expires_on": "string",
+                    "flowplayer": "boolean",
+                    "hosted_page": "object",
+                    "id": "string",
+                    "logo_image_url": "string",
+                    "logo_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "name": "string",
+                    "player": "object",
+                    "player_id": "string",
+                    "player_type": [
+                        "wowza_flowplayer_v1",
+                        "wowza_flowplayer_v2"
+                    ],
+                    "recording": "boolean",
+                    "reference_id": "string",
+                    "region": [
+                        "phoenix",
+                        "amsterdam",
+                        "singapore",
+                        "bangalore",
+                        "auto"
+                    ],
+                    "rtmp_url": "string",
+                    "state": [
+                        "started",
+                        "stopped",
+                        "disabled"
+                    ],
+                    "stream_name": "string",
+                    "subscribe_token": "string",
+                    "token": "string",
+                    "updated_at": "string",
+                    "video_poster_image_url": "string",
+                    "width": "integer"
+                }
+            }
+        },
+        "PATCH /schedules/{id}": {
+            "request": {
+                "schedule": {
+                    "action_type": [
+                        "start",
+                        "stop",
+                        "start_stop"
+                    ],
+                    "end_repeat": "string",
+                    "name": "string",
+                    "recurrence_data": [
+                        "sunday",
+                        "monday",
+                        "tuesday",
+                        "wednesday",
+                        "thursday",
+                        "friday",
+                        "saturday"
+                    ],
+                    "start_repeat": "string",
+                    "start_transcoder": "string",
+                    "stop_transcoder": "string",
+                    "time_zone": "string"
+                }
+            },
+            "response": {
+                "schedule": {
+                    "action_type": [
+                        "start",
+                        "stop",
+                        "start_stop"
+                    ],
+                    "created_at": "string",
+                    "end_repeat": "string",
+                    "id": "string",
+                    "name": "string",
+                    "recurrence_data": [
+                        "sunday",
+                        "monday",
+                        "tuesday",
+                        "wednesday",
+                        "thursday",
+                        "friday",
+                        "saturday"
+                    ],
+                    "recurrence_type": [
+                        "once",
+                        "recur"
+                    ],
+                    "start_repeat": "string",
+                    "start_transcoder": "string",
+                    "state": [
+                        "enabled",
+                        "disabled",
+                        "expired"
+                    ],
+                    "stop_transcoder": "string",
+                    "time_zone": "string",
+                    "transcoder_id": "string",
+                    "transcoder_name": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "PATCH /stream_sources/wowza/{id}": {
+            "request": {
+                "stream_source_wowza": {
+                    "name": "string"
+                }
+            },
+            "response": {
+                "stream_source_wowza": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "primary_url": "string",
+                    "state": [
+                        "started",
+                        "stopped",
+                        "error"
+                    ],
+                    "stream_name": "string",
+                    "transcoders": "array",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "PATCH /stream_targets/custom/{id}": {
+            "request": {
+                "stream_target_custom": {
+                    "backup_url": "string",
+                    "name": "string",
+                    "password": "string",
+                    "playback_urls": "object",
+                    "primary_url": "string",
+                    "provider": [
+                        "akamai_cupertino",
+                        "akamai_msl5",
+                        "rtmp",
+                        "rtmps"
+                    ],
+                    "stream_name": "string",
+                    "username": "string"
+                }
+            },
+            "response": {
+                "stream_target_custom": {
+                    "backup_url": "string",
+                    "created_at": "string",
+                    "delivery_protocols": "array",
+                    "id": "string",
+                    "name": "string",
+                    "password": "string",
+                    "playback_urls": "object",
+                    "primary_url": "string",
+                    "provider": "string",
+                    "stream_name": "string",
+                    "updated_at": "string",
+                    "username": "string"
+                }
+            }
+        },
+        "PATCH /stream_targets/wowza_cdn/{id}": {
+            "request": {
+                "stream_target_wowza_cdn": {
+                    "custom_origin_region": "string",
+                    "custom_origin_url": "string",
+                    "delivery_protocols": "array",
+                    "force_ssl_playback": "boolean",
+                    "geoblock_by_location": [
+                        "allow",
+                        "deny",
+                        "disabled"
+                    ],
+                    "geoblock_country_codes": "string",
+                    "geoblock_enabled": "boolean",
+                    "geoblock_ip_addresses": "string",
+                    "geoblock_ip_override": [
+                        "allow",
+                        "deny",
+                        "disabled"
+                    ],
+                    "name": "string",
+                    "properties": "array",
+                    "referer_allow_empty": "boolean",
+                    "referer_domains": "string",
+                    "referer_enabled": "boolean",
+                    "referer_policy": [
+                        "allow",
+                        "deny"
+                    ],
+                    "token_auth_enabled": "boolean",
+                    "token_auth_playlist_only": "boolean",
+                    "token_auth_shared_secret": "string",
+                    "url_suffix": "string"
+                }
+            },
+            "response": {
+                "stream_target_wowza_cdn": {
+                    "created_at": "string",
+                    "custom_origin_region": "string",
+                    "custom_origin_url": "string",
+                    "delivery_protocols": "array",
+                    "force_ssl_playback": "boolean",
+                    "geoblock_by_location": [
+                        "allow",
+                        "deny",
+                        "disabled"
+                    ],
+                    "geoblock_country_codes": "string",
+                    "geoblock_enabled": "boolean",
+                    "geoblock_ip_addresses": "string",
+                    "geoblock_ip_override": [
+                        "allow",
+                        "deny",
+                        "disabled"
+                    ],
+                    "id": "string",
+                    "name": "string",
+                    "playback_urls": "object",
+                    "referer_allow_empty": "boolean",
+                    "referer_domains": "string",
+                    "referer_enabled": "boolean",
+                    "referer_policy": [
+                        "allow",
+                        "deny"
+                    ],
+                    "state": [
+                        "activated",
+                        "archived"
+                    ],
+                    "stream_name": "string",
+                    "token_auth_enabled": "boolean",
+                    "token_auth_playlist_only": "boolean",
+                    "token_auth_shared_secret": "string",
+                    "updated_at": "string",
+                    "url_suffix": "string"
+                }
+            }
+        },
+        "PATCH /transcoders/{id}": {
+            "request": {
+                "transcoder": {
+                    "broadcast_location": [
+                        "asia_pacific_australia",
+                        "asia_pacific_india",
+                        "asia_pacific_japan",
+                        "asia_pacific_singapore",
+                        "asia_pacific_s_korea",
+                        "asia_pacific_taiwan",
+                        "eu_belgium",
+                        "eu_germany",
+                        "eu_ireland",
+                        "south_america_brazil",
+                        "us_central_iowa",
+                        "us_east_s_carolina",
+                        "us_east_virginia",
+                        "us_west_california",
+                        "us_west_oregon"
+                    ],
+                    "buffer_size": "integer",
+                    "closed_caption_type": [
+                        "none",
+                        "passthrough",
+                        "cea_608_on_text",
+                        "cea_708_on_text",
+                        "cea_608_708_on_text",
+                        "on_text_608",
+                        "on_text_708",
+                        "on_text_608_708",
+                        "cea",
+                        "on_text",
+                        "both"
+                    ],
+                    "delivery_method": [
+                        "pull",
+                        "cdn",
+                        "push"
+                    ],
+                    "delivery_protocols": "array",
+                    "description": "string",
+                    "disable_authentication": "boolean",
+                    "idle_timeout": "integer",
+                    "low_latency": "boolean",
+                    "name": "string",
+                    "password": "string",
+                    "play_maximum_connections": "integer",
+                    "properties": "array",
+                    "protocol": [
+                        "file",
+                        "rtmp",
+                        "rtsp",
+                        "srt",
+                        "udp",
+                        "webrtc"
+                    ],
+                    "reference_id": "string",
+                    "remove_watermark_image": "boolean",
+                    "source_url": "string",
+                    "stream_extension": "string",
+                    "stream_source_id": "string",
+                    "suppress_stream_target_start": "boolean",
+                    "username": "string",
+                    "watermark": "boolean",
+                    "watermark_height": "integer",
+                    "watermark_image": "string",
+                    "watermark_opacity": "integer",
+                    "watermark_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "watermark_width": "integer"
+                }
+            },
+            "response": {
+                "transcoder": {
+                    "application_name": "string",
+                    "asset_id": "string",
+                    "billing_mode": [
+                        "pay_as_you_go",
+                        "twentyfour_seven"
+                    ],
+                    "broadcast_location": [
+                        "asia_pacific_australia",
+                        "asia_pacific_india",
+                        "asia_pacific_japan",
+                        "asia_pacific_singapore",
+                        "asia_pacific_s_korea",
+                        "asia_pacific_taiwan",
+                        "eu_belgium",
+                        "eu_germany",
+                        "eu_ireland",
+                        "south_america_brazil",
+                        "us_central_iowa",
+                        "us_east_s_carolina",
+                        "us_east_virginia",
+                        "us_west_california",
+                        "us_west_oregon"
+                    ],
+                    "buffer_size": "integer",
+                    "closed_caption_type": [
+                        "none",
+                        "passthrough",
+                        "cea_608_on_text",
+                        "cea_708_on_text",
+                        "cea_608_708_on_text",
+                        "on_text_608",
+                        "on_text_708",
+                        "on_text_608_708",
+                        "cea",
+                        "on_text",
+                        "both"
+                    ],
+                    "created_at": "string",
+                    "delivery_method": [
+                        "pull",
+                        "cdn",
+                        "push"
+                    ],
+                    "delivery_protocols": "array",
+                    "description": "string",
+                    "direct_playback_urls": "object",
+                    "disable_authentication": "boolean",
+                    "domain_name": "string",
+                    "id": "string",
+                    "idle_timeout": "integer",
+                    "low_latency": "boolean",
+                    "name": "string",
+                    "outputs": "array",
+                    "password": "string",
+                    "play_maximum_connections": "integer",
+                    "playback_stream_name": "string",
+                    "protocol": [
+                        "file",
+                        "rtmp",
+                        "rtsp",
+                        "srt",
+                        "udp",
+                        "webrtc"
+                    ],
+                    "reference_id": "string",
+                    "source_port": "integer",
+                    "source_url": "string",
+                    "stream_extension": "string",
+                    "stream_name": "string",
+                    "stream_source_id": "string",
+                    "suppress_stream_target_start": "boolean",
+                    "transcoder_type": [
+                        "transcoded",
+                        "passthrough"
+                    ],
+                    "updated_at": "string",
+                    "username": "string",
+                    "watermark": "boolean",
+                    "watermark_height": "integer",
+                    "watermark_image_url": "string",
+                    "watermark_opacity": "integer",
+                    "watermark_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "watermark_width": "integer"
+                }
+            }
+        },
+        "PATCH /transcoders/{transcoder_id}/outputs/{id}": {
+            "request": {
+                "output": {
+                    "aspect_ratio_height": "integer",
+                    "aspect_ratio_width": "integer",
+                    "audio_codec": [
+                        "aac",
+                        "opus",
+                        "passthrough",
+                        "disabled"
+                    ],
+                    "bitrate_audio": "integer",
+                    "bitrate_video": "integer",
+                    "framerate_reduction": [
+                        "0",
+                        "1/2",
+                        "1/4",
+                        "1/25",
+                        "1/30",
+                        "1/50",
+                        "1/60"
+                    ],
+                    "h264_profile": [
+                        "main",
+                        "baseline",
+                        "high"
+                    ],
+                    "keyframes": [
+                        "follow_source",
+                        "25",
+                        "30",
+                        "50",
+                        "60",
+                        "100",
+                        "120"
+                    ],
+                    "video_codec": [
+                        "h264",
+                        "passthrough",
+                        "disabled"
+                    ]
+                }
+            },
+            "response": {
+                "output": {
+                    "aspect_ratio_height": "integer",
+                    "aspect_ratio_width": "integer",
+                    "audio_codec": [
+                        "aac",
+                        "opus",
+                        "passthrough",
+                        "disabled"
+                    ],
+                    "bitrate_audio": "integer",
+                    "bitrate_video": "integer",
+                    "created_at": "string",
+                    "delete_restrictions": "array",
+                    "framerate_reduction": [
+                        "0",
+                        "1/2",
+                        "1/4",
+                        "1/25",
+                        "1/30",
+                        "1/50",
+                        "1/60"
+                    ],
+                    "h264_profile": [
+                        "main",
+                        "baseline",
+                        "high"
+                    ],
+                    "id": "string",
+                    "keyframes": [
+                        "follow_source",
+                        "25",
+                        "30",
+                        "50",
+                        "60",
+                        "100",
+                        "120"
+                    ],
+                    "name": "string",
+                    "output_stream_targets": "array",
+                    "target_state": [
+                        "enabled",
+                        "disabled"
+                    ],
+                    "transcoder_id": "string",
+                    "type": [
+                        "WebRtcOutput",
+                        "Output"
+                    ],
+                    "updated_at": "string",
+                    "video_codec": [
+                        "h264",
+                        "passthrough",
+                        "disabled"
+                    ]
+                }
+            }
+        },
+        "PATCH /transcoders/{transcoder_id}/outputs/{output_id}/output_stream_targets/{stream_target_id}": {
+            "request": {
+                "output_stream_target": {
+                    "stream_target_id": "string",
+                    "use_stream_target_backup_url": "boolean"
+                }
+            },
+            "response": {
+                "output_stream_target": {
+                    "created_at": "string",
+                    "id": "string",
+                    "stream_target": "object",
+                    "stream_target_id": "string",
+                    "target_state": [
+                        "enabled",
+                        "disabled"
+                    ],
+                    "updated_at": "string",
+                    "use_stream_target_backup_url": "boolean"
+                }
+            }
+        },
+        "PATCH /videos/{id}": {
+            "request": {
+                "video": {
+                    "ad_insertion_points": "array",
+                    "ad_keywords": "string",
+                    "category_id": "string",
+                    "description": "string",
+                    "name": "string",
+                    "no_ads": "boolean",
+                    "playback_token_behavior": "string",
+                    "published": "boolean",
+                    "published_at": "string",
+                    "tags": "array",
+                    "unpublish": "boolean",
+                    "unpublished_at": "string"
+                }
+            },
+            "response": {
+                "video": {
+                    "ad_insertion_points": "array",
+                    "ad_keywords": "string",
+                    "animated_previews": "array",
+                    "audio_only": "boolean",
+                    "category_id": "string",
+                    "created_at": "string",
+                    "deactivated": "boolean",
+                    "description": "string",
+                    "drm": "object",
+                    "duration_in_ms": "integer",
+                    "encoding_progress": "number",
+                    "encodings": "array",
+                    "error_message": "string",
+                    "id": "string",
+                    "images": "array",
+                    "multiple_audio_tracks": "boolean",
+                    "name": "string",
+                    "no_ads": "boolean",
+                    "origin": "object",
+                    "playback_token_behavior": "string",
+                    "published": "boolean",
+                    "published_at": "string",
+                    "shallow_copy": "boolean",
+                    "shallow_copy_source_id": "string",
+                    "state": "string",
+                    "tags": "array",
+                    "thumbnails": "object",
+                    "unpublish": "boolean",
+                    "unpublished_at": "string",
+                    "updated_at": "string",
+                    "upload_progress": "number",
+                    "version": "integer"
+                }
+            }
+        },
+        "PATCH /vod_streams/{id}": {
+            "request": {
+                "vod_stream": {
+                    "name": "string",
+                    "playback_enabled": "boolean"
+                }
+            },
+            "response": {
+                "vod_stream": {
+                    "asset_id": "string",
+                    "created_at": "string",
+                    "duration": "integer",
+                    "end_segment": "integer",
+                    "id": "string",
+                    "name": "string",
+                    "percent_complete": "integer",
+                    "playback_enabled": "boolean",
+                    "playback_url": "string",
+                    "reason": "string",
+                    "size": "integer",
+                    "source": "string",
+                    "start_segment": "integer",
+                    "started_at": "string",
+                    "state": [
+                        "processing",
+                        "completed",
+                        "failed"
+                    ],
+                    "stream_target_id": "integer",
+                    "type": "string",
+                    "updated_at": "string",
+                    "uptime_id": "string"
+                }
+            }
+        },
+        "POST /assets": {
+            "request": {
+                "asset": {
+                    "file_name": "string"
+                }
+            },
+            "response": {
+                "asset": {
+                    "created_at": "string",
+                    "file_name": "string",
+                    "id": "string",
+                    "upload_url": "string"
+                }
+            }
+        },
+        "POST /assets/{id}/live_streams": {
+            "request": [],
+            "response": {
+                "live_stream": {
+                    "id": "string",
+                    "name": "string"
+                }
+            }
+        },
+        "POST /clipping": {
+            "request": {
+                "clipping": {
+                    "ad_keywords": "string",
+                    "category_id": "string",
+                    "clips": "array",
+                    "description": "string",
+                    "mode": [
+                        "QUICK",
+                        "PRECISE"
+                    ],
+                    "name": "string",
+                    "no_ads": "boolean",
+                    "published": "boolean",
+                    "published_at": "string",
+                    "replace_video_id": "string",
+                    "tags": "array",
+                    "unpublish": "boolean",
+                    "unpublished_at": "string"
+                }
+            },
+            "response": {
+                "video": {
+                    "ad_keywords": "string",
+                    "audio_only": "boolean",
+                    "category_id": "string",
+                    "created_at": "string",
+                    "deactivated": "boolean",
+                    "description": "string",
+                    "duration_in_ms": "integer",
+                    "encoding_progress": "number",
+                    "encodings": "array",
+                    "error_message": "string",
+                    "id": "string",
+                    "images": "array",
+                    "multiple_audio_tracks": "boolean",
+                    "name": "string",
+                    "no_ads": "boolean",
+                    "published": "boolean",
+                    "published_at": "string",
+                    "remote": "boolean",
+                    "shallow_copy": "boolean",
+                    "shallow_copy_source_id": "string",
+                    "state": "string",
+                    "tags": "array",
+                    "unpublish": "boolean",
+                    "unpublished_at": "string",
+                    "updated_at": "string",
+                    "upload_progress": "number",
+                    "version": "integer"
+                }
+            }
+        },
+        "POST /live_streams": {
+            "request": {
+                "live_stream": {
+                    "aspect_ratio_height": "integer",
+                    "aspect_ratio_width": "integer",
+                    "billing_mode": [
+                        "pay_as_you_go",
+                        "twentyfour_seven"
+                    ],
+                    "broadcast_location": [
+                        "asia_pacific_australia",
+                        "asia_pacific_india",
+                        "asia_pacific_japan",
+                        "asia_pacific_singapore",
+                        "asia_pacific_s_korea",
+                        "asia_pacific_taiwan",
+                        "eu_belgium",
+                        "eu_germany",
+                        "eu_ireland",
+                        "south_america_brazil",
+                        "us_central_iowa",
+                        "us_east_s_carolina",
+                        "us_east_virginia",
+                        "us_west_california",
+                        "us_west_oregon"
+                    ],
+                    "closed_caption_type": [
+                        "none",
+                        "passthrough",
+                        "cea_608_on_text",
+                        "cea_708_on_text",
+                        "cea_608_708_on_text",
+                        "on_text_608",
+                        "on_text_708",
+                        "on_text_608_708",
+                        "cea",
+                        "on_text",
+                        "both"
+                    ],
+                    "countdown": "boolean",
+                    "countdown_at": "string",
+                    "countdown_timezone": "string",
+                    "delivery_method": [
+                        "pull",
+                        "cdn",
+                        "push"
+                    ],
+                    "delivery_protocols": "array",
+                    "description": "string",
+                    "disable_authentication": "boolean",
+                    "encoder": [
+                        "wowza_clearcaster",
+                        "wowza_gocoder",
+                        "wowza_streaming_engine",
+                        "media_ds",
+                        "axis",
+                        "epiphan",
+                        "file",
+                        "hauppauge",
+                        "jvc",
+                        "live_u",
+                        "matrox",
+                        "newtek_tricaster",
+                        "osprey",
+                        "sony",
+                        "telestream_wirecast",
+                        "teradek_cube",
+                        "vmix",
+                        "x_split",
+                        "ipcamera",
+                        "other_rtmp",
+                        "other_rtsp",
+                        "other_webrtc",
+                        "other_udp",
+                        "other_srt"
+                    ],
+                    "hosted_page": "object",
+                    "logo_image": "string",
+                    "logo_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "low_latency": "boolean",
+                    "name": "string",
+                    "password": "string",
+                    "player": "object",
+                    "player_id": "string",
+                    "recording": "boolean",
+                    "reference_id": "string",
+                    "save_asset": "boolean",
+                    "security": "object",
+                    "source_url": "string",
+                    "target_delivery_protocol": [
+                        "hls-https"
+                    ],
+                    "transcoder_type": [
+                        "transcoded",
+                        "passthrough"
+                    ],
+                    "use_stream_source": "boolean",
+                    "username": "string",
+                    "video_poster_image": "string",
+                    "vod_stream": "boolean",
+                    "watermark": "boolean",
+                    "watermark_height": "integer",
+                    "watermark_image": "string",
+                    "watermark_opacity": "integer",
+                    "watermark_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "watermark_width": "integer",
+                    "width": "integer"
+                }
+            },
+            "response": {
+                "live_stream": {
+                    "aspect_ratio_height": "integer",
+                    "aspect_ratio_width": "integer",
+                    "asset_id": "string",
+                    "billing_mode": [
+                        "pay_as_you_go",
+                        "twentyfour_seven"
+                    ],
+                    "broadcast_location": [
+                        "asia_pacific_australia",
+                        "asia_pacific_india",
+                        "asia_pacific_japan",
+                        "asia_pacific_singapore",
+                        "asia_pacific_s_korea",
+                        "asia_pacific_taiwan",
+                        "eu_belgium",
+                        "eu_germany",
+                        "eu_ireland",
+                        "south_america_brazil",
+                        "us_central_iowa",
+                        "us_east_s_carolina",
+                        "us_east_virginia",
+                        "us_west_california",
+                        "us_west_oregon"
+                    ],
+                    "closed_caption_type": [
+                        "none",
+                        "passthrough",
+                        "cea_608_on_text",
+                        "cea_708_on_text",
+                        "cea_608_708_on_text",
+                        "on_text_608",
+                        "on_text_708",
+                        "on_text_608_708",
+                        "cea",
+                        "on_text",
+                        "both"
+                    ],
+                    "connection_code": "string",
+                    "connection_code_expires_at": "string",
+                    "countdown": "boolean",
+                    "countdown_at": "string",
+                    "countdown_timezone": "string",
+                    "created_at": "string",
+                    "delivery_method": [
+                        "pull",
+                        "cdn",
+                        "push"
+                    ],
+                    "delivery_protocols": "array",
+                    "description": "string",
+                    "direct_playback_urls": "object",
+                    "embed_code": "string",
+                    "encoder": [
+                        "wowza_clearcaster",
+                        "wowza_gocoder",
+                        "wowza_streaming_engine",
+                        "media_ds",
+                        "axis",
+                        "epiphan",
+                        "file",
+                        "hauppauge",
+                        "jvc",
+                        "live_u",
+                        "matrox",
+                        "newtek_tricaster",
+                        "osprey",
+                        "sony",
+                        "telestream_wirecast",
+                        "teradek_cube",
+                        "vmix",
+                        "x_split",
+                        "ipcamera",
+                        "other_rtmp",
+                        "other_rtsp",
+                        "other_webrtc",
+                        "other_udp",
+                        "other_srt"
+                    ],
+                    "flowplayer": "boolean",
+                    "hls_playback_url": "string",
+                    "hosted_page": "object",
+                    "id": "string",
+                    "logo_image_url": "string",
+                    "logo_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "low_latency": "boolean",
+                    "name": "string",
+                    "playback_stream_name": "string",
+                    "player": "object",
+                    "player_id": "string",
+                    "player_type": [
+                        "wowza_flowplayer_v1",
+                        "wowza_flowplayer_v2"
+                    ],
+                    "recording": "boolean",
+                    "reference_id": "string",
+                    "save_asset": "boolean",
+                    "security": "object",
+                    "source_connection_information": "object",
+                    "state": [
+                        "starting",
+                        "stopping",
+                        "started",
+                        "stopped",
+                        "resetting"
+                    ],
+                    "stream_source_id": "string",
+                    "stream_targets": "array",
+                    "target_delivery_protocol": [
+                        "hls-https"
+                    ],
+                    "transcoder_type": [
+                        "transcoded",
+                        "passthrough"
+                    ],
+                    "updated_at": "string",
+                    "use_stream_source": "boolean",
+                    "video_poster_image_url": "string",
+                    "vod_stream": "boolean",
+                    "watermark": "boolean",
+                    "watermark_height": "integer",
+                    "watermark_image_url": "string",
+                    "watermark_opacity": "integer",
+                    "watermark_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "watermark_width": "integer",
+                    "width": "integer"
+                }
+            }
+        },
+        "POST /playback_tokens": {
+            "request": {
+                "key_id": "string",
+                "exp": "integer",
+                "nbf": "integer",
+                "iat": "integer",
+                "iss": "string",
+                "sub": "string",
+                "aud": "string",
+                "cti": "string",
+                "catnip[]": {
+                    "tag": "integer",
+                    "value": "array"
+                },
+                "catu": "object",
+                "catgeoiso3166[]": "string",
+                "catv": "integer"
+            },
+            "response": {
+                "token": "string"
+            }
+        },
+        "POST /playback_tokens/keys": {
+            "request": {
+                "playback_token_key": {
+                    "name": "string"
+                }
+            },
+            "response": {
+                "playback_token_key": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "organization_id": "string",
+                    "value": "string"
+                }
+            }
+        },
+        "POST /players/{id}/rebuild": {
+            "request": [],
+            "response": {
+                "player": {
+                    "state": [
+                        "requested",
+                        "already_requested",
+                        "activated"
+                    ]
+                }
+            }
+        },
+        "POST /players/{player_id}/urls": {
+            "request": {
+                "url": {
+                    "bitrate": "integer",
+                    "height": "integer",
+                    "label": "string",
+                    "url": "string",
+                    "width": "integer"
+                }
+            },
+            "response": {
+                "url": {
+                    "bitrate": "integer",
+                    "created_at": "string",
+                    "height": "integer",
+                    "id": "string",
+                    "label": "string",
+                    "player_id": "string",
+                    "updated_at": "string",
+                    "url": "string",
+                    "width": "integer"
+                }
+            }
+        },
+        "POST /real_time": {
+            "request": {
+                "real_time_stream": {
+                    "description": "string",
+                    "disable_vod_encoder": "boolean",
+                    "enable_player_and_hosted_page": "boolean",
+                    "enable_secure_viewer": "boolean",
+                    "expires_on": "string",
+                    "hosted_page": "object",
+                    "logo_image": "string",
+                    "logo_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "name": "string",
+                    "player": "object",
+                    "player_id": "string",
+                    "recording": "boolean",
+                    "reference_id": "string",
+                    "region": [
+                        "phoenix",
+                        "amsterdam",
+                        "singapore",
+                        "bangalore",
+                        "auto"
+                    ],
+                    "video_poster_image": "string",
+                    "width": "integer"
+                }
+            },
+            "response": {
+                "real_time_stream": {
+                    "created_at": "string",
+                    "description": "string",
+                    "disable_vod_encoder": "boolean",
+                    "embed_code": "string",
+                    "enable_player_and_hosted_page": "boolean",
+                    "enable_secure_viewer": "boolean",
+                    "expires_on": "string",
+                    "flowplayer": "boolean",
+                    "hosted_page": "object",
+                    "id": "string",
+                    "logo_image_url": "string",
+                    "logo_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "name": "string",
+                    "player": "object",
+                    "player_id": "string",
+                    "player_type": [
+                        "wowza_flowplayer_v1",
+                        "wowza_flowplayer_v2"
+                    ],
+                    "recording": "boolean",
+                    "reference_id": "string",
+                    "region": [
+                        "phoenix",
+                        "amsterdam",
+                        "singapore",
+                        "bangalore",
+                        "auto"
+                    ],
+                    "rtmp_url": "string",
+                    "state": [
+                        "started",
+                        "stopped",
+                        "disabled"
+                    ],
+                    "stream_name": "string",
+                    "subscribe_token": "string",
+                    "token": "string",
+                    "updated_at": "string",
+                    "video_poster_image_url": "string",
+                    "width": "integer"
+                }
+            }
+        },
+        "POST /schedules": {
+            "request": {
+                "schedule": {
+                    "action_type": [
+                        "start",
+                        "stop",
+                        "start_stop"
+                    ],
+                    "end_repeat": "string",
+                    "name": "string",
+                    "recurrence_data": [
+                        "sunday",
+                        "monday",
+                        "tuesday",
+                        "wednesday",
+                        "thursday",
+                        "friday",
+                        "saturday"
+                    ],
+                    "recurrence_type": [
+                        "once",
+                        "recur"
+                    ],
+                    "start_repeat": "string",
+                    "start_transcoder": "string",
+                    "stop_transcoder": "string",
+                    "time_zone": "string",
+                    "transcoder_id": "string"
+                }
+            },
+            "response": {
+                "schedule": {
+                    "action_type": [
+                        "start",
+                        "stop",
+                        "start_stop"
+                    ],
+                    "created_at": "string",
+                    "end_repeat": "string",
+                    "id": "string",
+                    "name": "string",
+                    "recurrence_data": [
+                        "sunday",
+                        "monday",
+                        "tuesday",
+                        "wednesday",
+                        "thursday",
+                        "friday",
+                        "saturday"
+                    ],
+                    "recurrence_type": [
+                        "once",
+                        "recur"
+                    ],
+                    "start_repeat": "string",
+                    "start_transcoder": "string",
+                    "state": [
+                        "enabled",
+                        "disabled",
+                        "expired"
+                    ],
+                    "stop_transcoder": "string",
+                    "time_zone": "string",
+                    "transcoder_id": "string",
+                    "transcoder_name": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "POST /stream_sources/wowza": {
+            "request": {
+                "stream_source_wowza": {
+                    "name": "string"
+                }
+            },
+            "response": {
+                "stream_source_wowza": {
+                    "created_at": "string",
+                    "id": "string",
+                    "name": "string",
+                    "primary_url": "string",
+                    "state": [
+                        "started",
+                        "stopped",
+                        "error"
+                    ],
+                    "stream_name": "string",
+                    "updated_at": "string"
+                }
+            }
+        },
+        "POST /stream_targets/custom": {
+            "request": {
+                "stream_target_custom": {
+                    "backup_url": "string",
+                    "name": "string",
+                    "password": "string",
+                    "playback_urls": "object",
+                    "primary_url": "string",
+                    "provider": [
+                        "akamai_cupertino",
+                        "akamai_msl5",
+                        "rtmp",
+                        "rtmps"
+                    ],
+                    "stream_name": "string",
+                    "username": "string"
+                }
+            },
+            "response": {
+                "stream_target_custom": {
+                    "backup_url": "string",
+                    "created_at": "string",
+                    "delivery_protocols": "array",
+                    "id": "string",
+                    "name": "string",
+                    "password": "string",
+                    "playback_urls": "object",
+                    "primary_url": "string",
+                    "provider": "string",
+                    "stream_name": "string",
+                    "updated_at": "string",
+                    "username": "string"
+                }
+            }
+        },
+        "POST /stream_targets/wowza_cdn": {
+            "request": {
+                "stream_target_wowza_cdn": {
+                    "custom_origin_region": "string",
+                    "custom_origin_url": "string",
+                    "delivery_protocols": "array",
+                    "force_ssl_playback": "boolean",
+                    "geoblock_by_location": [
+                        "allow",
+                        "deny",
+                        "disabled"
+                    ],
+                    "geoblock_country_codes": "string",
+                    "geoblock_enabled": "boolean",
+                    "geoblock_ip_addresses": "string",
+                    "geoblock_ip_override": [
+                        "allow",
+                        "deny",
+                        "disabled"
+                    ],
+                    "name": "string",
+                    "properties": "array",
+                    "referer_allow_empty": "boolean",
+                    "referer_domains": "string",
+                    "referer_enabled": "boolean",
+                    "referer_policy": [
+                        "allow",
+                        "deny"
+                    ],
+                    "token_auth_enabled": "boolean",
+                    "token_auth_playlist_only": "boolean",
+                    "token_auth_shared_secret": "string",
+                    "url_suffix": "string"
+                }
+            },
+            "response": {
+                "stream_target_wowza_cdn": {
+                    "created_at": "string",
+                    "custom_origin_region": "string",
+                    "custom_origin_url": "string",
+                    "delivery_protocols": "array",
+                    "force_ssl_playback": "boolean",
+                    "geoblock_by_location": [
+                        "allow",
+                        "deny",
+                        "disabled"
+                    ],
+                    "geoblock_country_codes": "string",
+                    "geoblock_enabled": "boolean",
+                    "geoblock_ip_addresses": "string",
+                    "geoblock_ip_override": [
+                        "allow",
+                        "deny",
+                        "disabled"
+                    ],
+                    "id": "string",
+                    "name": "string",
+                    "playback_urls": "object",
+                    "referer_allow_empty": "boolean",
+                    "referer_domains": "string",
+                    "referer_enabled": "boolean",
+                    "referer_policy": [
+                        "allow",
+                        "deny"
+                    ],
+                    "state": [
+                        "activated",
+                        "archived"
+                    ],
+                    "stream_name": "string",
+                    "token_auth_enabled": "boolean",
+                    "token_auth_playlist_only": "boolean",
+                    "token_auth_shared_secret": "string",
+                    "updated_at": "string",
+                    "url_suffix": "string"
+                }
+            }
+        },
+        "POST /stream_targets/{stream_target_id}/properties": {
+            "request": {
+                "property": {
+                    "key": [
+                        "acao",
+                        "chunkSize",
+                        "convertAMFData",
+                        "sendSSL",
+                        "playSSL",
+                        "playlistSeconds",
+                        "redundantChunklists",
+                        "relativePlaylists",
+                        "authType",
+                        "digestUsername",
+                        "digestPassword"
+                    ],
+                    "section": [
+                        "hls",
+                        "playlist",
+                        "akamai_msl5"
+                    ],
+                    "value": "string"
+                },
+                "properties[]": {
+                    "key": [
+                        "acao",
+                        "chunkSize",
+                        "convertAMFData",
+                        "sendSSL",
+                        "playSSL",
+                        "playlistSeconds",
+                        "redundantChunklists",
+                        "relativePlaylists",
+                        "authType",
+                        "digestUsername",
+                        "digestPassword"
+                    ],
+                    "section": [
+                        "hls",
+                        "playlist",
+                        "akamai_msl5"
+                    ],
+                    "value": "string"
+                }
+            },
+            "response": {
+                "property": {
+                    "key": [
+                        "acao",
+                        "chunkSize",
+                        "convertAMFData",
+                        "sendSSL",
+                        "playSSL",
+                        "playlistSeconds",
+                        "redundantChunklists",
+                        "relativePlaylists",
+                        "authType",
+                        "digestUsername",
+                        "digestPassword"
+                    ],
+                    "section": [
+                        "hls",
+                        "playlist",
+                        "akamai_msl5"
+                    ],
+                    "value": "string"
+                },
+                "properties[]": {
+                    "key": [
+                        "acao",
+                        "chunkSize",
+                        "convertAMFData",
+                        "sendSSL",
+                        "playSSL",
+                        "playlistSeconds",
+                        "redundantChunklists",
+                        "relativePlaylists",
+                        "authType",
+                        "digestUsername",
+                        "digestPassword"
+                    ],
+                    "section": [
+                        "hls",
+                        "playlist",
+                        "akamai_msl5"
+                    ],
+                    "value": "string"
+                }
+            }
+        },
+        "POST /transcoders": {
+            "request": {
+                "transcoder": {
+                    "billing_mode": [
+                        "pay_as_you_go",
+                        "twentyfour_seven"
+                    ],
+                    "broadcast_location": [
+                        "asia_pacific_australia",
+                        "asia_pacific_india",
+                        "asia_pacific_japan",
+                        "asia_pacific_singapore",
+                        "asia_pacific_s_korea",
+                        "asia_pacific_taiwan",
+                        "eu_belgium",
+                        "eu_germany",
+                        "eu_ireland",
+                        "south_america_brazil",
+                        "us_central_iowa",
+                        "us_east_s_carolina",
+                        "us_east_virginia",
+                        "us_west_california",
+                        "us_west_oregon"
+                    ],
+                    "buffer_size": "integer",
+                    "closed_caption_type": [
+                        "none",
+                        "passthrough",
+                        "cea_608_on_text",
+                        "cea_708_on_text",
+                        "cea_608_708_on_text",
+                        "on_text_608",
+                        "on_text_708",
+                        "on_text_608_708",
+                        "cea",
+                        "on_text",
+                        "both"
+                    ],
+                    "delivery_method": [
+                        "pull",
+                        "cdn",
+                        "push"
+                    ],
+                    "delivery_protocols": "array",
+                    "description": "string",
+                    "disable_authentication": "boolean",
+                    "idle_timeout": "integer",
+                    "low_latency": "boolean",
+                    "name": "string",
+                    "password": "string",
+                    "play_maximum_connections": "integer",
+                    "properties": "array",
+                    "protocol": [
+                        "file",
+                        "rtmp",
+                        "rtsp",
+                        "srt",
+                        "udp",
+                        "webrtc"
+                    ],
+                    "reference_id": "string",
+                    "source_url": "string",
+                    "stream_extension": "string",
+                    "stream_source_id": "string",
+                    "suppress_stream_target_start": "boolean",
+                    "transcoder_type": [
+                        "transcoded",
+                        "passthrough"
+                    ],
+                    "username": "string",
+                    "watermark": "boolean",
+                    "watermark_height": "integer",
+                    "watermark_image": "string",
+                    "watermark_opacity": "integer",
+                    "watermark_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "watermark_width": "integer"
+                }
+            },
+            "response": {
+                "transcoder": {
+                    "application_name": "string",
+                    "asset_id": "string",
+                    "billing_mode": [
+                        "pay_as_you_go",
+                        "twentyfour_seven"
+                    ],
+                    "broadcast_location": [
+                        "asia_pacific_australia",
+                        "asia_pacific_india",
+                        "asia_pacific_japan",
+                        "asia_pacific_singapore",
+                        "asia_pacific_s_korea",
+                        "asia_pacific_taiwan",
+                        "eu_belgium",
+                        "eu_germany",
+                        "eu_ireland",
+                        "south_america_brazil",
+                        "us_central_iowa",
+                        "us_east_s_carolina",
+                        "us_east_virginia",
+                        "us_west_california",
+                        "us_west_oregon"
+                    ],
+                    "buffer_size": "integer",
+                    "closed_caption_type": [
+                        "none",
+                        "passthrough",
+                        "cea_608_on_text",
+                        "cea_708_on_text",
+                        "cea_608_708_on_text",
+                        "on_text_608",
+                        "on_text_708",
+                        "on_text_608_708",
+                        "cea",
+                        "on_text",
+                        "both"
+                    ],
+                    "created_at": "string",
+                    "delivery_method": [
+                        "pull",
+                        "cdn",
+                        "push"
+                    ],
+                    "delivery_protocols": "array",
+                    "description": "string",
+                    "direct_playback_urls": "object",
+                    "disable_authentication": "boolean",
+                    "domain_name": "string",
+                    "id": "string",
+                    "idle_timeout": "integer",
+                    "low_latency": "boolean",
+                    "name": "string",
+                    "outputs": "array",
+                    "password": "string",
+                    "play_maximum_connections": "integer",
+                    "playback_stream_name": "string",
+                    "protocol": [
+                        "file",
+                        "rtmp",
+                        "rtsp",
+                        "srt",
+                        "udp",
+                        "webrtc"
+                    ],
+                    "reference_id": "string",
+                    "source_port": "integer",
+                    "source_url": "string",
+                    "stream_extension": "string",
+                    "stream_name": "string",
+                    "stream_source_id": "string",
+                    "suppress_stream_target_start": "boolean",
+                    "transcoder_type": [
+                        "transcoded",
+                        "passthrough"
+                    ],
+                    "updated_at": "string",
+                    "username": "string",
+                    "watermark": "boolean",
+                    "watermark_height": "integer",
+                    "watermark_image_url": "string",
+                    "watermark_opacity": "integer",
+                    "watermark_position": [
+                        "top-left",
+                        "top-right",
+                        "bottom-left",
+                        "bottom-right"
+                    ],
+                    "watermark_width": "integer"
+                }
+            }
+        },
+        "POST /transcoders/{transcoder_id}/outputs": {
+            "request": {
+                "output": {
+                    "aspect_ratio_height": "integer",
+                    "aspect_ratio_width": "integer",
+                    "audio_codec": [
+                        "aac",
+                        "opus",
+                        "passthrough",
+                        "disabled"
+                    ],
+                    "bitrate_audio": "integer",
+                    "bitrate_video": "integer",
+                    "framerate_reduction": [
+                        "0",
+                        "1/2",
+                        "1/4",
+                        "1/25",
+                        "1/30",
+                        "1/50",
+                        "1/60"
+                    ],
+                    "h264_profile": [
+                        "main",
+                        "baseline",
+                        "high"
+                    ],
+                    "keyframes": [
+                        "follow_source",
+                        "25",
+                        "30",
+                        "50",
+                        "60",
+                        "100",
+                        "120"
+                    ],
+                    "video_codec": [
+                        "h264",
+                        "passthrough",
+                        "disabled"
+                    ]
+                }
+            },
+            "response": {
+                "output": {
+                    "aspect_ratio_height": "integer",
+                    "aspect_ratio_width": "integer",
+                    "audio_codec": [
+                        "aac",
+                        "opus",
+                        "passthrough",
+                        "disabled"
+                    ],
+                    "bitrate_audio": "integer",
+                    "bitrate_video": "integer",
+                    "created_at": "string",
+                    "delete_restrictions": "array",
+                    "framerate_reduction": [
+                        "0",
+                        "1/2",
+                        "1/4",
+                        "1/25",
+                        "1/30",
+                        "1/50",
+                        "1/60"
+                    ],
+                    "h264_profile": [
+                        "main",
+                        "baseline",
+                        "high"
+                    ],
+                    "id": "string",
+                    "keyframes": [
+                        "follow_source",
+                        "25",
+                        "30",
+                        "50",
+                        "60",
+                        "100",
+                        "120"
+                    ],
+                    "name": "string",
+                    "output_stream_targets": "array",
+                    "target_state": [
+                        "enabled",
+                        "disabled"
+                    ],
+                    "transcoder_id": "string",
+                    "type": [
+                        "WebRtcOutput",
+                        "Output"
+                    ],
+                    "updated_at": "string",
+                    "video_codec": [
+                        "h264",
+                        "passthrough",
+                        "disabled"
+                    ]
+                }
+            }
+        },
+        "POST /transcoders/{transcoder_id}/outputs/{output_id}/output_stream_targets": {
+            "request": {
+                "output_stream_target": {
+                    "stream_target_id": "string",
+                    "use_stream_target_backup_url": "boolean"
+                }
+            },
+            "response": {
+                "output_stream_target": {
+                    "created_at": "string",
+                    "id": "string",
+                    "stream_target": "object",
+                    "stream_target_id": "string",
+                    "target_state": [
+                        "enabled",
+                        "disabled"
+                    ],
+                    "updated_at": "string",
+                    "use_stream_target_backup_url": "boolean"
+                }
+            }
+        },
+        "POST /transcoders/{transcoder_id}/properties": {
+            "request": {
+                "property": {
+                    "key": "string",
+                    "section": [
+                        "asset_management",
+                        "cupertino",
+                        "ezdrm",
+                        "file",
+                        "output",
+                        "recording",
+                        "rtmp",
+                        "rtsp",
+                        "srt",
+                        "vod_stream"
+                    ],
+                    "value": "string"
+                },
+                "properties[]": {
+                    "key": "string",
+                    "section": [
+                        "asset_management",
+                        "cupertino",
+                        "ezdrm",
+                        "file",
+                        "output",
+                        "recording",
+                        "rtmp",
+                        "rtsp",
+                        "srt",
+                        "vod_stream"
+                    ],
+                    "value": "string"
+                }
+            },
+            "response": {
+                "property": {
+                    "key": "string",
+                    "section": [
+                        "asset_management",
+                        "cupertino",
+                        "ezdrm",
+                        "file",
+                        "output",
+                        "recording",
+                        "rtmp",
+                        "rtsp",
+                        "srt",
+                        "vod_stream"
+                    ],
+                    "value": "string"
+                },
+                "properties[]": {
+                    "key": "string",
+                    "section": [
+                        "asset_management",
+                        "cupertino",
+                        "ezdrm",
+                        "file",
+                        "output",
+                        "recording",
+                        "rtmp",
+                        "rtsp",
+                        "srt",
+                        "vod_stream"
+                    ],
+                    "value": "string"
+                }
+            }
+        },
+        "POST /videos": {
+            "request": {
+                "video": {
+                    "ad_insertion_points": "array",
+                    "ad_keywords": "string",
+                    "category_id": "string",
+                    "description": "string",
+                    "input": "object",
+                    "name": "string",
+                    "no_ads": "boolean",
+                    "playback_token_behavior": "string",
+                    "published": "boolean",
+                    "published_at": "string",
+                    "tags": "array",
+                    "unpublish": "boolean",
+                    "unpublished_at": "string"
+                }
+            },
+            "response": {
+                "video": {
+                    "ad_insertion_points": "array",
+                    "ad_keywords": "string",
+                    "animated_previews": "array",
+                    "audio_only": "boolean",
+                    "category_id": "string",
+                    "created_at": "string",
+                    "deactivated": "boolean",
+                    "description": "string",
+                    "drm": "object",
+                    "duration_in_ms": "integer",
+                    "encoding_progress": "number",
+                    "encodings": "array",
+                    "error_message": "string",
+                    "id": "string",
+                    "images": "array",
+                    "multiple_audio_tracks": "boolean",
+                    "name": "string",
+                    "no_ads": "boolean",
+                    "playback_token_behavior": "string",
+                    "published": "boolean",
+                    "published_at": "string",
+                    "shallow_copy": "boolean",
+                    "shallow_copy_source_id": "string",
+                    "state": "string",
+                    "tags": "array",
+                    "thumbnails": "object",
+                    "unpublish": "boolean",
+                    "unpublished_at": "string",
+                    "updated_at": "string",
+                    "upload_progress": "number",
+                    "upload_url": "string",
+                    "version": "integer"
+                }
+            }
+        },
+        "PUT /live_streams/{id}/regenerate_connection_code": {
+            "request": [],
+            "response": {
+                "live_stream": {
+                    "connection_code": "string"
+                }
+            }
+        },
+        "PUT /live_streams/{id}/reset": {
+            "request": [],
+            "response": {
+                "live_stream": {
+                    "state": [
+                        "started",
+                        "stopped",
+                        "starting",
+                        "stopping",
+                        "resetting"
+                    ]
+                }
+            }
+        },
+        "PUT /live_streams/{id}/start": {
+            "request": [],
+            "response": {
+                "live_stream": {
+                    "state": [
+                        "started",
+                        "stopped",
+                        "starting",
+                        "stopping",
+                        "resetting"
+                    ]
+                }
+            }
+        },
+        "PUT /live_streams/{id}/stop": {
+            "request": [],
+            "response": {
+                "live_stream": {
+                    "state": [
+                        "started",
+                        "stopped",
+                        "starting",
+                        "stopping",
+                        "resetting"
+                    ]
+                }
+            }
+        },
+        "PUT /real_time/{id}/stop": {
+            "request": [],
+            "response": {
+                "real_time_stream": {
+                    "state": "string"
+                }
+            }
+        },
+        "PUT /schedules/{id}/disable": {
+            "request": [],
+            "response": {
+                "schedule": {
+                    "state": [
+                        "enabled",
+                        "disabled",
+                        "expired"
+                    ]
+                }
+            }
+        },
+        "PUT /schedules/{id}/enable": {
+            "request": [],
+            "response": {
+                "schedule": {
+                    "state": [
+                        "enabled",
+                        "disabled",
+                        "expired"
+                    ]
+                }
+            }
+        },
+        "PUT /stream_targets/{id}/regenerate_connection_code": {
+            "request": [],
+            "response": {
+                "stream_target": {
+                    "connection_code": "string"
+                }
+            }
+        },
+        "PUT /transcoders/{id}/disable_all_stream_targets": {
+            "request": [],
+            "response": {
+                "transcoder": {
+                    "stream_targets": "object"
+                }
+            }
+        },
+        "PUT /transcoders/{id}/enable_all_stream_targets": {
+            "request": [],
+            "response": {
+                "transcoder": {
+                    "stream_targets": "object"
+                }
+            }
+        },
+        "PUT /transcoders/{id}/reset": {
+            "request": [],
+            "response": {
+                "transcoder": {
+                    "state": [
+                        "starting",
+                        "stopping",
+                        "started",
+                        "stopped",
+                        "resetting"
+                    ]
+                }
+            }
+        },
+        "PUT /transcoders/{id}/start": {
+            "request": [],
+            "response": {
+                "transcoder": {
+                    "state": [
+                        "starting",
+                        "stopping",
+                        "started",
+                        "stopped",
+                        "resetting"
+                    ],
+                    "uptime_id": "string"
+                }
+            }
+        },
+        "PUT /transcoders/{id}/start_recording": {
+            "request": [],
+            "response": {
+                "transcoder": {
+                    "recording": "object"
+                }
+            }
+        },
+        "PUT /transcoders/{id}/stop": {
+            "request": [],
+            "response": {
+                "transcoder": {
+                    "state": [
+                        "starting",
+                        "stopping",
+                        "started",
+                        "stopped",
+                        "resetting"
+                    ],
+                    "uptime_id": "string"
+                }
+            }
+        },
+        "PUT /transcoders/{id}/stop_recording": {
+            "request": [],
+            "response": {
+                "transcoder": {
+                    "recording": "object"
+                }
+            }
+        },
+        "PUT /transcoders/{transcoder_id}/outputs/{output_id}/output_stream_targets/{stream_target_id}/disable": {
+            "request": [],
+            "response": {
+                "stream_target": {
+                    "state": [
+                        "enabled",
+                        "disabled",
+                        "restarted"
+                    ]
+                }
+            }
+        },
+        "PUT /transcoders/{transcoder_id}/outputs/{output_id}/output_stream_targets/{stream_target_id}/enable": {
+            "request": [],
+            "response": {
+                "stream_target": {
+                    "state": [
+                        "enabled",
+                        "disabled",
+                        "restarted"
+                    ]
+                }
+            }
+        },
+        "PUT /transcoders/{transcoder_id}/outputs/{output_id}/output_stream_targets/{stream_target_id}/restart": {
+            "request": [],
+            "response": {
+                "stream_target": {
+                    "state": [
+                        "enabled",
+                        "disabled",
+                        "restarted"
+                    ]
+                }
+            }
+        },
+        "PUT /videos/{id}": {
+            "request": {
+                "video": {
+                    "input": "object"
+                }
+            },
+            "response": {
+                "video": {
+                    "ad_insertion_points": "array",
+                    "ad_keywords": "string",
+                    "animated_previews": "array",
+                    "audio_only": "boolean",
+                    "category_id": "string",
+                    "created_at": "string",
+                    "deactivated": "boolean",
+                    "description": "string",
+                    "drm": "object",
+                    "duration_in_ms": "integer",
+                    "encoding_progress": "number",
+                    "encodings": "array",
+                    "error_message": "string",
+                    "id": "string",
+                    "images": "array",
+                    "multiple_audio_tracks": "boolean",
+                    "name": "string",
+                    "no_ads": "boolean",
+                    "playback_token_behavior": "string",
+                    "published": "boolean",
+                    "published_at": "string",
+                    "shallow_copy": "boolean",
+                    "shallow_copy_source_id": "string",
+                    "state": "string",
+                    "tags": "array",
+                    "thumbnails": "object",
+                    "unpublish": "boolean",
+                    "unpublished_at": "string",
+                    "updated_at": "string",
+                    "upload_progress": "number",
+                    "upload_url": "string",
+                    "version": "integer"
+                }
+            }
+        }
+    }
+}
